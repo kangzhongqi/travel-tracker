@@ -180,7 +180,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;font-size:
 }
 </style>
 </head>
-<body>
+<body data-build="20261126-2058">
 
 <!-- 封面 -->
 <div class="intro" id="intro">
@@ -954,6 +954,20 @@ function cnNum(n){ var c = "一二三四五六七八九十"; return n <= 10 ? c[
     else if(t==="deep") renderDeep();
   }
   render("practice");
+})();
+</script>
+<script>
+(function(){
+  var VER = "20261126-2058";
+  var el = document.createElement('div');
+  el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147482000;display:none;font-size:12.5px;font-family:-apple-system,"PingFang SC",sans-serif;background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.55);border-radius:10px;padding:9px 16px;cursor:pointer';
+  el.textContent = '🔁 检测到新版本 · 点击刷新';
+  el.onclick = function(){ location.reload(); };
+  document.body.appendChild(el);
+  fetch(location.pathname, { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+    var m = t.match(/data-build="([^"]+)"/);
+    if(m && m[1] !== VER) el.style.display = 'block';
+  }).catch(function(){});
 })();
 </script>
 <script src="site-auth.js?v=3"></script>

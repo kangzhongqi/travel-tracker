@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """组装金融合体版 agent-finance.html：v2 考试引擎 + 学习中心（合并题库/54卡/错题SRS/历史/12篇深度讲解）"""
+from datetime import datetime
+BUILD = datetime.now().strftime("%Y%m%d-%H%M")
 import json, re
 
 OUT = "/Users/kangzhongqi/Desktop/travel-tracker-pages/.temp-fin"
@@ -338,11 +340,31 @@ HUB_JS = r"""
 """
 
 # 注入：数据 + 学习中心 DOM（放在 intro 后）+ 学习中心 JS + site-auth
+UPDATER_JS = """<script>
+(function(){
+  var VER = "__BUILD__";
+  var el = document.createElement('div');
+  el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147482000;display:none;font-size:12.5px;font-family:-apple-system,"PingFang SC",sans-serif;background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.55);border-radius:10px;padding:9px 16px;cursor:pointer';
+  el.textContent = '\U0001F501 检测到新版本 · 点击刷新';
+  el.onclick = function(){ location.reload(); };
+  document.body.appendChild(el);
+  fetch(location.pathname, { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+    var m = t.match(/data-build="([^"]+)"/);
+    if(m && m[1] !== VER) el.style.display = 'block';
+  }).catch(function(){});
+})();
+</script>
+"""
+
+# 注入：数据 + 学习中心 DOM + 学习中心 JS + 版本自检 + site-auth
+html = html.replace("<body", '<body data-build="__BUILD__"', 1)
 html = html.replace("</body>",
     DATA_JS.replace("window.LEARN = ", "<script>window.LEARN = ").replace(";\n", ";</script>\n")
     + HUB_HTML
     + HUB_JS
+    + UPDATER_JS
     + '<script src="site-auth.js?v=3"></script>\n</body>', 1)
+html = html.replace("__BUILD__", BUILD)
 
 # 题库练习计分写入历史的练习侧（在 drawQ 完成处已写错题；补充历史）
 html = html.replace("答对的题已进入错题复习（遗忘曲线队列）",

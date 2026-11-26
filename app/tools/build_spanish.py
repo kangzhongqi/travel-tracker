@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """组装西语合体版 agent-spanish.html：100词+手册229词 / 20张透彻语法卡 / 114动词变位速查 / SRS复习 / 中西切换"""
+from datetime import datetime
+BUILD = datetime.now().strftime("%Y%m%d-%H%M")
 import json, re
 
 OUT = "/Users/kangzhongqi/Desktop/travel-tracker-pages/.temp-fin"
@@ -131,7 +133,7 @@ input.q:focus{border-color:var(--accent)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
-<body>
+<body data-build="__BUILD__">
 <div class="container">
   <div class="topbar">
     <a class="back" href="./">← 首页</a>
@@ -214,7 +216,23 @@ input.q:focus{border-color:var(--accent)}
 
   <p class="note">🤖 Agent 合体版：Agent 模块 × A2 手册词汇 × 动词变位库 · 讲解透彻 · 遗忘曲线复习 · 数据自动云同步<br>All data stored locally & in your own private GitHub repo · No tracking</p>
 </div>
-<script src="site-auth.js?v=3"></script>
+<script 
+<script>
+(function(){
+  var VER = "__BUILD__";
+  var el = document.createElement('div');
+  el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147482000;display:none;font-size:12.5px;font-family:-apple-system,"PingFang SC",sans-serif;background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.55);border-radius:10px;padding:9px 16px;cursor:pointer';
+  el.textContent = '\U0001F501 检测到新版本 · 点击刷新';
+  el.onclick = function(){ location.reload(); };
+  document.body.appendChild(el);
+  fetch(location.pathname, { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+    var m = t.match(/data-build="([^"]+)"/);
+    if(m && m[1] !== VER) el.style.display = 'block';
+  }).catch(function(){});
+})();
+</script>
+
+<script src="site-auth.js?v=3"></script>></script>
 <script>
 window.ESDATA = __DATA__;
 </script>
@@ -697,6 +715,6 @@ applyLang();
 </html>
 """
 
-HTML = HTML.replace("__DATA__", DATA)
+HTML = HTML.replace("__DATA__", DATA).replace("__BUILD__", BUILD)
 open(DEST, "w", encoding="utf-8").write(HTML)
 print("生成:", DEST, len(HTML), "字符")
