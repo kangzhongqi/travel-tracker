@@ -14,7 +14,8 @@
     'beijing_subway_visited', 'bj_subway_v2', 'subway_checked',
     'spanish_verb_hist', 'sp_daily', 'sp_history', 'lang_test_h',
     'fin_exam_state_v1', 'fin_wrongbook_v1', 'fin_history_v1', 'fin_srs_v1',
-    'agv_mark_v2', 'es_srs_v1'
+    'agv_mark_v2', 'es_srs_v1',
+    'xd_u1_vocab', 'xd_u2_vocab', 'xd_u3_vocab'
   ]
   var API = 'https://api.github.com'
   var gh = { token: '', owner: '' }

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>现代西班牙语 · 辅助学习（本地版）</title>
+<style>
+:root{--paper:#F5F0E4;--card:#FFFEF8;--ink:#2D2A24;--ink2:#57503F;--sub:#8B8271;--accent:#A63A2B;--accent2:#C05843;--wash:#F0E6D2;--border:#E2D8C2;--gold:#8B5E3C;--ok:#3E7C4F;--no:#B3402F;--warn:#B07C2A;--serif:"Songti SC","STSong","SimSun",serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 90% 60% at 50% -5%,rgba(166,58,43,.05),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:26px 22px 70px}
+.masthead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:4px double var(--gold);padding-bottom:14px;margin-bottom:18px}
+.back{color:var(--ink2);text-decoration:none;font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+.bookmark{font-family:var(--serif);font-size:13px;color:#fff;background:var(--accent);padding:6px 14px;border-radius:4px 4px 0 0;font-weight:700;letter-spacing:2px}
+h1{font-family:var(--serif);font-size:25px;font-weight:900;letter-spacing:1px;color:var(--ink)}
+h1 em{font-style:normal;color:var(--accent)}
+.subline{font-size:13.5px;color:var(--ink2);margin-top:8px;line-height:1.8}
+.subline b{color:var(--gold)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab{padding:9px 16px;border:1px solid var(--border);background:var(--card);color:var(--ink2);font-size:14px;cursor:pointer;border-radius:0 0 10px 10px;border-top:3px solid var(--gold);opacity:.85;font-family:var(--serif);font-weight:700}
+.tab.on{color:var(--accent);border-top-color:var(--accent);background:#fff}
+.panel{display:none;animation:fadeIn .3s}
+.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:0 2px 6px rgba(90,70,40,.06)}
+.card h3{font-family:var(--serif);font-size:17px;color:var(--ink);margin-bottom:10px;padding-left:12px;border-left:4px solid var(--accent)}
+.hint{font-size:13px;color:var(--sub);line-height:1.8}
+.tline{padding:11px 14px;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;margin-bottom:7px;cursor:pointer;background:#fff;transition:all .15s}
+.tline:hover{border-color:var(--gold);background:var(--wash)}
+.tline .spk{font-family:var(--serif);font-size:12px;color:var(--accent);font-weight:800;margin-right:10px;min-width:64px;display:inline-block}
+.tline .es{font-size:15.5px;line-height:1.75}
+.tline .zh{display:none;font-size:13.5px;color:var(--ink2);margin-top:6px;padding-top:6px;border-top:1px dashed var(--border)}
+.tline.open .zh{display:block}
+.mono{padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;background:#fff;font-size:15.5px;line-height:2;cursor:pointer}
+.mono .zh{display:none;font-size:13.5px;color:var(--ink2);margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);line-height:1.9}
+.mono.open .zh{display:block}
+.showall{font-size:13px;color:var(--accent);cursor:pointer;padding:5px 14px;border:1px solid var(--accent);border-radius:999px;display:inline-block;margin-top:8px;background:#fff}
+.vrow{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;background:#fff}
+.vrow:hover{background:var(--wash)}
+.vrow.m1 .es{color:var(--ok)} .vrow.m2 .es{color:var(--warn)} .vrow.m3 .es{color:var(--no)}
+.vrow .es{font-size:15.5px;font-weight:700;min-width:150px}
+.vrow .pos{font-size:12px;color:var(--sub);min-width:80px;font-style:italic}
+.vrow .zh{font-size:14px;color:var(--ink2);flex:1}
+.vrow .mark{font-size:14px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:12.5px}
+.stat span{padding:5px 12px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--ink2)}
+.gcard{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:18px 20px;cursor:pointer;margin-bottom:12px}
+.gcard:hover{border-color:var(--gold)}
+.gcard .gt{font-family:var(--serif);font-size:16.5px;font-weight:900;color:var(--accent);margin-bottom:6px}
+.gcard .gs{font-size:12px;color:var(--sub)}
+.gcard .gp{font-size:14.5px;color:var(--ink2);line-height:2;display:none}
+.gcard.open .gp{display:block}
+.gcard.open .gs{display:none}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;background:#fff}
+.tbl th,.tbl td{padding:10px 14px;border:1px solid var(--border);text-align:left}
+.tbl th{font-family:var(--serif);background:var(--wash);color:var(--ink2);font-size:13px}
+.tbl td{color:var(--ink2);font-size:14.5px}
+.tbl td.vf{color:var(--accent);font-weight:800;font-family:var(--serif)}
+.exitem{padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fff}
+.exitem .stem{font-size:15px;line-height:1.9}
+.exitem .stem b{color:var(--accent)}
+input.q{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink);font-size:15px;outline:none;margin:4px 0;font-family:inherit}
+input.q:focus{border-color:var(--accent);background:#fff}
+.dline{padding:9px 12px;border-left:3px solid var(--gold);margin-bottom:6px;font-size:14.5px;line-height:2;color:var(--ink2);background:#fff;border-radius:0 8px 8px 0}
+.dline b{color:var(--accent)}
+.exp{margin-top:8px;padding:10px 14px;border-radius:8px;background:var(--wash);border-left:3px solid var(--gold);font-size:13.5px;color:var(--ink2);line-height:1.9}
+.exp b{color:var(--accent)}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent)}
+.note{font-size:12px;color:var(--sub);margin-top:18px;text-align:center;line-height:1.9;border-top:1px solid var(--border);padding-top:14px}
+.empty{text-align:center;color:var(--sub);font-size:14px;padding:20px 0}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media print{.tabs,.back{display:none!important}}
+
+.course{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:12px;padding:20px 24px;margin-bottom:16px;transition:all .2s}
+.course:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(90,70,40,.14)}
+.course .no{font-family:var(--serif);font-size:12px;color:var(--accent);font-weight:800;letter-spacing:2px}
+.course h2{font-family:var(--serif);font-size:20px;margin:4px 0 6px;color:var(--ink)}
+.course .f{font-size:13.5px;color:var(--ink2)}
+.course .meta{font-size:12px;color:var(--sub);margin-top:8px}
+</style>
+</head>
+<body data-build="__BUILD__">
+<div class="wrap">
+  <div class="masthead">
+    <a class="back" href="./">← 返回</a>
+    <span class="bookmark">现代西班牙语</span>
+    <h1>辅助学习课程 <em>第一册</em></h1>
+  </div>
+  <p class="subline">按现西教材五板块（交际 → 课文 → 词汇 → 语法语音 → 练习）交互化 · 已完成 <b>3 / 16 课</b>，逐课扩展中 · 学习标记自动云同步</p>
+  <a class="course" href="xiandai-1.html">
+    <span class="no">UNIDAD 1 · 第一课</span>
+    <h2>¡Hola! 问候与自我介绍</h2>
+    <div class="f">交际功能：问候 · 自我介绍 · 介绍他人</div>
+    <div class="meta">课文 2 篇 · 词汇 58 条 · 语法 5 点 · 练习 5 组</div>
+  </a>
+  <a class="course" href="xiandai-2.html">
+    <span class="no">UNIDAD 2 · 第二课</span>
+    <h2>问候与近况 · ¿Cómo estás?</h2>
+    <div class="f">交际功能：问候 · 个人信息：国籍、职业 · 评论</div>
+    <div class="meta">课文 2 篇 · 词汇 51 条 · 语法 5 点 · 练习 5 组</div>
+  </a>
+  <a class="course" href="xiandai-3.html">
+    <span class="no">UNIDAD 3 · 第三课</span>
+    <h2>家庭与日常 · La casa de Juan</h2>
+    <div class="f">交际功能：介绍家庭成员 · 叙述日常活动</div>
+    <div class="meta">课文 2 篇 · 词汇 45 条 · 语法 5 点 · 练习 4 组</div>
+  </a>
+
+  <p class="note">配套资源：《学生用书1》PDF · 官方课后答案 · 课文 MP3 · 视频课 164 课时（A1 阶段对应第一册）</p>
+</div>
+<script src="site-auth.js?v=4"></script>
+</body>
+</html>

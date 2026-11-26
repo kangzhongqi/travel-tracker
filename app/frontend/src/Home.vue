@@ -12,7 +12,8 @@ const sections = [
     title: '🤖 学习中心（主力）', cards: [
       { icon: '💰', name: '金融测评 · 合体版', desc: '114 题 8 章 · 60 分钟考试断点续考 · 错题遗忘曲线 · 12 篇深度讲解', tag: '主力', href: 'agent-finance.html', hot: true },
       { icon: '🇪🇸', name: '西语 A2 · 合体版', desc: '272 词 · 20 语法卡 · 114 动词变位与练习 · 句子训练/每日一句 · 遗忘曲线', tag: '主力', href: 'agent-spanish.html', hot: true },
-      { icon: '🛰️', name: '账号与同步中心', desc: '登录/接力/密码 · 全站数据云同步 · 旧版数据一键迁移', tag: '账号', href: 'study.html' }
+      { icon: '🛰️', name: '账号与同步中心', desc: '登录/接力/密码 · 全站数据云同步 · 旧版数据一键迁移', tag: '账号', href: 'study.html' },
+      { icon: '📘', name: '现代西班牙语 · 课程', desc: '教材五板块交互化 · 课文精读/词汇/语法变位/课后练习 · 已完成 1-3 课', tag: '新 · 逐课扩展', href: 'xiandai.html', hot: true }
     ]
   },
   {
