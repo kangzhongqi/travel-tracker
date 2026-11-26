@@ -125,7 +125,7 @@ input.q:focus{border-color:var(--accent)}
     <div class="card" id="dailyBox"></div>
     <div class="card">
       <h3>✍️ 句子训练（L1-L4）</h3>
-      <div class="hint" style="margin-bottom:8px">四级递进：L1 变位填空 → L2 点击组句 → L3 中译西 → L4 阅读理解。历史沿用旧版练习记录。</div>
+      <div class="hint" style="margin-bottom:8px">四级递进：L1 变位填空 → L2 四选一认读 → L3 中译西 → L4 阅读理解。历史沿用旧版练习记录。</div>
       <div class="chips" id="sentLv"></div>
       <div id="sentArea"></div>
     </div>
@@ -411,7 +411,12 @@ updSrsBadge();
           qi++;
           if(qi<items.length) draw();
           else {
-            qb.innerHTML = '<div class="card" style="text-align:center;padding:28px"><div style="font-size:38px;font-weight:900;color:var(--accent2)">'+right+' / '+items.length+'</div><div class="hint" style="margin-top:6px">得分率 '+Math.round(right/items.length*100)+'% · 错词已进入遗忘曲线复习</div><button class="btn" style="margin-top:14px" onclick="document.getElementById(\'qSetup\').style.display=\'\';document.getElementById(\'qBody\').style.display=\'none\'">再来一轮</button></div>';
+            qb.innerHTML = '<div class="card" style="text-align:center;padding:28px"><div style="font-size:38px;font-weight:900;color:var(--accent2)">'+right+' / '+items.length+'</div><div class="hint" style="margin-top:6px">得分率 '+Math.round(right/items.length*100)+'% · 错词已进入遗忘曲线复习</div><button class="btn" style="margin-top:14px" id="quizAgain">再来一轮</button></div>';
+          var ag = document.getElementById("quizAgain");
+          if(ag) ag.onclick = function(){
+            document.getElementById("qSetup").style.display = "";
+            document.getElementById("qBody").style.display = "none";
+          };
           }
         }, 1100);
       };
@@ -497,7 +502,7 @@ function pushHist(type, correct, total){
 }
 var sentLv = 1;
 function drawSentLv(){
-  var lvNames = {1:"L1 变位填空", 2:"L2 点击组句", 3:"L3 中译西", 4:"L4 阅读理解"};
+  var lvNames = {1:"L1 变位填空", 2:"L2 四选一认读", 3:"L3 中译西", 4:"L4 阅读理解"};
   var h = "";
   for(var i=1;i<=4;i++){ h += '<span class="chip'+(sentLv===i?" on":"")+'" data-l="'+i+'">'+lvNames[i]+'</span>'; }
   h += '<span class="hint" style="flex:100%;margin-top:4px">历史记录沿用旧版（sp_history），可在旧练习页看到全部数据</span>';
@@ -506,6 +511,7 @@ function drawSentLv(){
     c.onclick = function(){ sentLv = +c.dataset.l; drawSentLv(); drawSent(); };
   });
 }
+var items2 = [];
 function drawSent(){
   var area = document.getElementById("sentArea");
   var bank = D.sent[sentLv] || [];
@@ -513,21 +519,24 @@ function drawSent(){
   var h = "";
   if(sentLv === 1 || sentLv === 3){
     items.forEach(function(it, i){
-      h += '<div class="card"><div class="hint" style="margin-bottom:6px">'+(sentLv===1?'填入动词的正确形式':'翻译成西班牙语')+'</div>'
-        + '<div style="font-size:14.5px;font-weight:600;margin-bottom:4px">'+(sentLv===1? it.q : it.zh||it.q)+'</div>'
-        + (it.hint ? '<div class="hint" style="margin-bottom:8px">💡 '+it.hint+'</div>' : '')
+      h += '<div class="card"><div class="hint" style="margin-bottom:6px">'+(sentLv===1?'填入动词的正确形式（括号内为原形）':'翻译成西班牙语')+'</div>'
+        + '<div style="font-size:14.5px;font-weight:600;margin-bottom:8px">'+it.q+'</div>'
         + '<input class="q" id="si-'+i+'" placeholder="'+(sentLv===1?'输入动词变位':'输入西语句子')+'" style="max-width:100%">'
         + '<button class="btn" style="margin-top:8px" data-i="'+i+'">检查</button><div id="sf-'+i+'"></div></div>';
     });
   } else if(sentLv === 2){
+    var allSents = [];
+    for(var k2 in D.sent){ (D.sent[k2]||[]).forEach(function(x){ if(x.ans) allSents.push(x.ans); }); }
+    for(var k3 in D.travel){ (D.travel[k3]||[]).forEach(function(x){ if(x.es) allSents.push(x.es); }); }
     items.forEach(function(it, i){
-      var pool = it.words.slice().sort(function(){ return Math.random()-.5; });
-      h += '<div class="card"><div class="hint" style="margin-bottom:6px">点击单词组成句子</div>'
-        + '<div style="font-size:14px;font-weight:600;margin-bottom:8px">'+it.zh+'</div>'
-        + '<div class="chips" id="sc-'+i+'" style="margin-bottom:8px"></div>'
-        + '<div class="chips" id="sp2-'+i+'"></div>'
-        + '<button class="btn" style="margin-top:8px" data-i="'+i+'" data-check="1">检查</button><div id="sf-'+i+'"></div></div>';
+      var distr = allSents.filter(function(a){ return norm(a) !== norm(it.ans); }).sort(function(){ return Math.random()-.5; }).slice(0,3);
+      var opts = distr.concat([it.ans]).sort(function(){ return Math.random()-.5; });
+      h += '<div class="card"><div class="hint" style="margin-bottom:6px">选出正确的西班牙语表达（第 '+(i+1)+' 题）</div>'
+        + '<div style="font-size:14.5px;font-weight:600;margin-bottom:8px">'+it.q+'</div>'
+        + opts.map(function(o, oi){ return '<div class="opt" data-i="'+i+'" data-o="'+oi+'">'+o+'</div>'; }).join("")
+        + '<div id="sf-'+i+'"></div></div>';
     });
+    items2 = items;
   } else {
     h = '<div class="card"><div style="font-size:14px;line-height:1.9;margin-bottom:10px">'+items[0].text+'</div>';
     items[0].qs.forEach(function(q, qi){
@@ -545,39 +554,33 @@ function drawSent(){
         var val = document.getElementById("si-"+i).value;
         var ok = norm(val) === norm(it.ans);
         answered[i] = ok;
-        document.getElementById("sf-"+i).innerHTML = '<div class="exp"><b>'+(ok?"✅":"❌")+'</b> 正确答案：'+it.ans+'</div>';
-        if(Object.keys(answered).length === items.length) pushHist(sentLv===1?"L1填空":"L3翻译", Object.values(answered).filter(Boolean).length, items.length);
+        document.getElementById("sf-"+i).innerHTML = '<div class="exp"><b>'+(ok?"✅":"❌")+'</b> 正确答案：'+it.ans+(it.hint?'<br>💡 '+it.hint:'')+'</div>';
+        answered[i] = ok;
+        if(Object.keys(answered).length === items.length){
+          pushHist(sentLv===1?"L1填空":"L3翻译", Object.values(answered).filter(Boolean).length, items.length);
+          area.insertAdjacentHTML("beforeend", '<button class="btn ghost" style="margin-top:10px" id="sentAgain">再来一轮 →</button>');
+          document.getElementById("sentAgain").onclick = drawSent;
+        }
       };
     });
   } else if(sentLv === 2){
-    var sel = {};
-    items.forEach(function(it, i){
-      sel[i] = [];
-      var poolEl = document.getElementById("sp2-"+i), chipEl = document.getElementById("sc-"+i);
-      function render2(){
-        poolEl.innerHTML = it.words.map(function(w, wi){
-          var used = sel[i].indexOf(wi) >= 0;
-          return '<span class="chip" data-w="'+wi+'" style="'+(used?"opacity:.3":"")+'">'+w+'</span>';
-        }).join("");
-        chipEl.innerHTML = sel[i].map(function(wi){ return '<span class="chip on" data-back="'+wi+'">'+it.words[wi]+'</span>'; }).join("");
-        poolEl.querySelectorAll(".chip:not([data-back])").forEach(function(c){
-          if(c.style.opacity === "0.3") return;
-          c.onclick = function(){ sel[i].push(+c.dataset.w); render2(); };
-        });
-        chipEl.querySelectorAll(".chip").forEach(function(c){
-          c.onclick = function(){ sel[i] = sel[i].filter(function(x){ return x !== +c.dataset.back; }); render2(); };
-        });
-      }
-      render2();
-    });
-    area.querySelectorAll("button[data-check]").forEach(function(b){
-      b.onclick = function(){
-        var i = b.dataset.i, it = items[i];
-        var built = sel[i].map(function(wi){ return it.words[wi]; }).join(" ");
-        var ok = norm(built) === norm(it.ans);
+    area.querySelectorAll(".opt").forEach(function(op){
+      op.onclick = function(){
+        var i = op.dataset.i, oi = op.dataset.o, it = items2[i];
+        if(answered[i] !== undefined) return;
+        var card = op.parentNode;
+        var ansIdx = -1;
+        card.querySelectorAll(".opt").forEach(function(x){ if(norm(x.textContent) === norm(it.ans)) ansIdx = +x.dataset.o; });
+        var ok = +oi === ansIdx;
         answered[i] = ok;
-        document.getElementById("sf-"+i).innerHTML = '<div class="exp"><b>'+(ok?"✅":"❌")+'</b> 正确答案：'+it.ans+'</div>';
-        if(Object.keys(answered).length === items.length) pushHist("L2组句", Object.values(answered).filter(Boolean).length, items.length);
+        op.classList.add(ok?"right":"wrong");
+        card.querySelectorAll(".opt").forEach(function(x){ if(+x.dataset.o === ansIdx) x.classList.add("right"); });
+        document.getElementById("sf-"+i).innerHTML = '<div class="exp"><b>'+(ok?"✅ 答对":"❌ 答错")+'</b>'+(ok?"":' · 正确答案：'+it.ans)+'</div>';
+        if(Object.keys(answered).length === items2.length){
+          pushHist("L2认读", Object.values(answered).filter(Boolean).length, items2.length);
+          area.insertAdjacentHTML("beforeend", '<button class="btn ghost" style="margin-top:10px" id="sentAgain2">再来一轮 →</button>');
+          document.getElementById("sentAgain2").onclick = drawSent;
+        }
       };
     });
   } else if(sentLv === 4){
@@ -595,7 +598,8 @@ function drawSent(){
       qs.forEach(function(q, qi){
         area.querySelectorAll('.opt[data-q="'+qi+'"]').forEach(function(x){ if(+x.dataset.o === q.ans) x.classList.add("right"); else if(picks[qi]===+x.dataset.o) x.classList.add("wrong"); });
       });
-      document.getElementById("sf-0").innerHTML = '<div class="exp"><b>阅读得分：'+ok+' / '+qs.length+'</b></div>';
+      document.getElementById("sf-0").innerHTML = '<div class="exp"><b>阅读得分：'+ok+' / '+qs.length+'</b><button class="btn ghost" style="margin-top:8px" id="l4again">再来一轮 →</button></div>';
+      document.getElementById("l4again").onclick = drawSent;
       pushHist("L4阅读", ok, qs.length);
     };
   }
