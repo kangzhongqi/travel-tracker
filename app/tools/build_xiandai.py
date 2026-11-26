@@ -505,7 +505,7 @@ idx = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>现代西班牙语 · 辅助学习（本地版）</title>
+<title>现代西班牙语 · 辅助学习</title>
 <style>""" + PAGE_CSS + """
 .course{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:12px;padding:20px 24px;margin-bottom:16px;transition:all .2s}
 .course:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(90,70,40,.14)}
