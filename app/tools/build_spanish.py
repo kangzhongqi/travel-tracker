@@ -74,7 +74,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 h1{font-size:21px;font-weight:800}
 h1 .grad{background:linear-gradient(135deg,#e5e7eb 20%,var(--accent2) 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(52,211,153,.08));color:var(--accent2);border:1px solid rgba(16,185,129,.35)}
-.langbtn{margin-left:auto;padding:6px 14px;border-radius:999px;border:1px solid var(--accent);background:rgba(16,185,129,.1);color:var(--accent2);font-size:12px;font-weight:700;cursor:pointer}
+.langbtn{margin-left:auto;margin-right:120px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent);background:rgba(16,185,129,.1);color:var(--accent2);font-size:12px;font-weight:700;cursor:pointer}
 .sub{color:var(--text2);font-size:12px;margin-top:6px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{padding:8px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:13px;font-weight:600;cursor:pointer}
@@ -169,14 +169,20 @@ input.q:focus{border-color:var(--accent)}
   </div>
 
   <div class="panel" id="p-verbs">
+    <div class="card" style="border-color:rgba(16,185,129,.4)">
+      <h3>🎯 变位练习</h3>
+      <div class="hint" style="margin-bottom:10px">随机 12 题：给出动词与时态人称，四选一正确变位。答完计入历史，错题建议进遗忘曲线复习。</div>
+      <button class="btn" data-act="vqStart" style="padding:12px 26px;font-size:14px">🎯 开始变位练习（12 题）</button>
+      <span class="hint" id="vqHist" style="margin-left:12px"></span>
+      <div id="verbQuizArea" style="margin-top:14px"></div>
+    </div>
     <div class="card">
-      <h3>🔤 动词变位速查（114 个高频动词）</h3>
-      <div class="hint" style="margin-bottom:10px">搜索动词原形或中文含义；点击动词行展开 6 人称现在时 + 简单过去时关键位。</div>
-      <input class="q" id="verbSearch" placeholder="输入动词，如 hablar / ser / 吃">
-      <button class="btn" id="vqStart" style="margin-left:10px">🎯 变位练习（12 题）</button>
+      <h3>📖 变位速查（114 个高频动词）</h3>
+      <div class="hint" style="margin-bottom:10px">搜索动词原形或中文；卡片内左右并排显示现在时与简单过去时。</div>
+      <input class="q" id="verbSearch" placeholder="输入动词，如 hablar / ser / 吃" style="max-width:320px">
     </div>
     <div id="verbList"></div>
-    <div id="verbQuizArea" style="margin-top:14px"></div>
+    <div style="text-align:center;margin:14px 0 4px"><button class="btn ghost" data-act="verbMore">加载更多 ↓</button></div>
   </div>
 
   <div class="panel" id="p-sent">
@@ -239,6 +245,28 @@ window.ESDATA = __DATA__;
 <script>
 (function(){
 var D = window.ESDATA;
+/* ===== 事件委托：文档级监听，先于一切业务代码注册，杜绝按钮失效 ===== */
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]");
+  if(!el) return;
+  var act = el.dataset.act;
+  if(act === "vqStart"){ vqStart(); }
+  else if(act === "vqClose"){ var a = document.getElementById("verbQuizArea"); if(a) a.innerHTML = ""; }
+  else if(act === "verbMore"){ verbShown += 12; renderVerbs(document.getElementById("verbSearch").value); }
+  else if(act === "vqOpt"){
+    if(vq.done || vq.qi >= vq.bank.length) return;
+    var q = vq.bank[vq.qi];
+    var right = el.dataset.a === q.ans;
+    if(right) vq.ok++;
+    el.classList.add(right ? "right" : "wrong");
+    document.querySelectorAll('#verbQuizArea .opt').forEach(function(x){
+      if(x.dataset.a === q.ans) x.classList.add("right");
+      x.removeAttribute("data-act");
+    });
+    setTimeout(function(){ vq.qi++; vqDraw(); }, 850);
+  }
+});
+vqHistText();
 var lang = "zh";
 var T = {
 zh:{t1:"📖 语法精讲",t2:"🃏 词汇复习",t3:"🔤 动词变位",t4:"📝 综合小测",t5:"🔁 遗忘曲线",next:"下一个 →",skip:"跳过",ok:"✅ 认识",mid:"🟡 模糊",no:"❌ 不认识",open:"🃏 点击展开透彻讲解"},
@@ -353,27 +381,47 @@ document.getElementById("vNext").onclick = function(){ showWord(); };
 document.getElementById("vSkip").onclick = function(){ if(vIdx){ touch(vIdx,0); } showWord(); };
 renderStat(); showWord();
 
-/* ===== 动词变位速查 ===== */
-var PERS = ["yo","tú","él/ella","nosotros","vosotros","ellos"];
-document.getElementById("verbSearch").addEventListener("input", function(){ renderVerbs(this.value); });
+/* ===== 动词变位速查（双列并排 + 分页）===== */
+var PERS = ["yo","tú","él/ella","noso.","voso.","ellos"];
+var PERS_FULL = ["yo","tú","él/ella","nosotros","vosotros","ellos"];
+var verbShown = 12;
+document.getElementById("verbSearch").addEventListener("input", function(){ verbShown = 12; renderVerbs(this.value); });
 function renderVerbs(q){
   q = (q||"").trim().toLowerCase();
-  var list = D.verbs.filter(function(v){ return !q || v.v.indexOf(q)>=0 || (v.t||"").indexOf(q)>=0; }).slice(0, 30);
+  var all = D.verbs.filter(function(v){ return !q || v.v.indexOf(q)>=0 || (v.t||"").indexOf(q)>=0; });
+  var list = all.slice(0, verbShown);
   document.getElementById("verbList").innerHTML = list.map(function(v){
-    var pres = v.pres ? v.pres : null;
-    var h = '<div class="card" style="padding:14px 18px"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><b style="font-size:16px;color:var(--accent2)">'+v.v+'</b><span style="color:var(--text2);font-size:13px">'+(v.t||"")+'</span><span class="hint">'+(v.type==="irr"?"不规则":"规则")+'</span></div>';
-    if(pres){
-      h += '<div style="margin-top:8px"><div class="hint" style="margin-bottom:4px">现在时</div><table class="tbl">';
-      PERS.forEach(function(p,i){ h += '<tr><th style="width:90px">'+p+'</th><td'+(i===0?' class="first"':'')+'>'+(pres[i]||"—")+'</td></tr>'; });
-      h += '</table>';
-      if(v.pretConj){ h += '<div class="hint" style="margin:8px 0 4px">简单过去时</div><table class="tbl">';
-        var pc = v.pretConj;
-        PERS.forEach(function(p,i){ h += '<tr><th style="width:90px">'+p+'</th><td>'+(Array.isArray(pc)?(pc[i]||"—"):(pc[p]||"—"))+'</td></tr>'; });
-        h += '</table>'; }
-      else if(v.pret){ h += '<div class="hint" style="margin-top:6px">简单过去时 yo：'+v.pret+'</div>'; }
+    var pres = v.pres || null;
+    var pc = v.pretConj ? (Array.isArray(v.pretConj) ? v.pretConj : null) : null;
+    var h = '<div class="card" style="padding:14px 18px">'
+      + '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px">'
+      + '<b style="font-size:17px;color:var(--accent2)">'+v.v+'</b>'
+      + '<span style="color:var(--text2);font-size:13.5px">'+(v.t||"")+'</span>'
+      + '<span class="tag2" style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(16,185,129,.12);color:var(--accent2)">'+(v.type==="irr"?"不规则":"规则")+'</span></div>';
+    if(pres || pc){
+      h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">';
+      if(pres){
+        h += '<div><div class="hint" style="margin-bottom:4px;font-weight:700">现在时 presente</div><table class="tbl">';
+        PERS.forEach(function(p,i){ h += '<tr><th style="width:74px;font-size:11px">'+p+'</th><td'+(i===0?' class="first"':'')+'>'+(pres[i]||"—")+'</td></tr>'; });
+        h += '</table></div>';
+      } else { h += '<div></div>'; }
+      if(pc){
+        h += '<div><div class="hint" style="margin-bottom:4px;font-weight:700">简单过去时 pretérito</div><table class="tbl">';
+        PERS.forEach(function(p,i){ h += '<tr><th style="width:74px;font-size:11px">'+p+'</th><td>'+(pc[i]||"—")+'</td></tr>'; });
+        h += '</table></div>';
+      } else if(v.pret){
+        h += '<div><div class="hint" style="margin-bottom:4px;font-weight:700">简单过去时 pretérito</div><div class="hint" style="padding:6px 0">yo: '+v.pret+'</div></div>';
+      }
+      h += '</div>';
     } else { h += '<div class="hint" style="margin-top:6px">（无完整变位数据）</div>'; }
     return h+'</div>';
   }).join("") || '<div class="empty">未找到匹配动词</div>';
+  var more = document.querySelector('[data-act="verbMore"]');
+  if(more){
+    var left = all.length - list.length;
+    more.style.display = left > 0 ? "" : "none";
+    more.textContent = left > 0 ? '加载更多 ↓（剩 '+left+' 个）' : '';
+  }
 }
 renderVerbs("");
 
@@ -502,39 +550,47 @@ updSrsBadge();
 /* ===== 变位练习（历史沿用 spanish_verb_hist）===== */
 var VH_KEY = "spanish_verb_hist";
 function vHist(){ try{ return JSON.parse(localStorage.getItem(VH_KEY))||[] }catch(e){ return [] } }
-document.getElementById("vqStart").onclick = function(){
-  var bank = D.verbQuiz.slice().sort(function(){ return Math.random()-.5; }).slice(0,12);
-  var qi = 0, ok = 0;
+function vqHistText(){
+  var h = vHist();
+  var el = document.getElementById("vqHist");
+  if(el) el.textContent = h.length ? "历史 " + h.length + " 轮" : "";
+}
+var vq = { bank: [], qi: 0, ok: 0, done: false };
+function vqStart(){
+  vq.bank = D.verbQuiz.slice().sort(function(){ return Math.random()-.5; }).slice(0, 12);
+  vq.qi = 0; vq.ok = 0; vq.done = false;
+  vqDraw();
+}
+function vqDraw(){
   var area = document.getElementById("verbQuizArea");
-  function draw(){
-    if(qi >= bank.length){
-      var h = vHist(); h.push({ok:ok, total:bank.length, d:new Date().toLocaleString("zh-CN")});
-      localStorage.setItem(VH_KEY, JSON.stringify(h.slice(-50)));
-      window.__agMiscTouch && window.__agMiscTouch();
-      area.innerHTML = '<div class="card"><b>本轮变位练习：'+ok+' / '+bank.length+'</b><div class="hint" style="margin-top:6px">已计入历史（沿用旧版练习记录）</div><button class="btn ghost" style="margin-top:8px" id="vqClose">关闭</button></div>';
-      document.getElementById("vqClose").onclick = function(){ area.innerHTML = ""; };
-      return;
-    }
-    var q = bank[qi];
-    var distr = D.verbQuiz.filter(function(x){ return x.ans!==q.ans; }).sort(function(){ return Math.random()-.5; }).slice(0,3).map(function(x){ return x.ans; });
-    var opts = distr.concat([q.ans]).sort(function(){ return Math.random()-.5; });
-    area.innerHTML = '<div class="card"><div class="hint" style="margin-bottom:8px">第 '+(qi+1)+' / '+bank.length+' 题 · 已对 '+ok+'</div>'
-      + '<div style="font-size:16px;font-weight:700">🎯 <b style="color:var(--accent2)">'+q.v+'</b> · '+q.tense+' · 主语 '+q.subj+'（'+q.person+'）</div>'
-      + '<div class="hint" style="margin:4px 0 10px">'+q.hint+'</div>'
-      + opts.map(function(o){ return '<div class="opt" data-a="'+o+'">'+o+'</div>'; }).join("")
-      + '</div>';
-    area.querySelectorAll(".opt").forEach(function(op){
-      op.onclick = function(){
-        var right = op.dataset.a === q.ans;
-        if(right) ok++;
-        op.classList.add(right?"right":"wrong");
-        area.querySelectorAll(".opt").forEach(function(x){ if(x.dataset.a===q.ans) x.classList.add("right"); });
-        setTimeout(function(){ qi++; draw(); }, 800);
-      };
-    });
+  if(!area) return;
+  if(vq.qi >= vq.bank.length){
+    vq.done = true;
+    var h = vHist();
+    h.push({ ok: vq.ok, total: vq.bank.length, d: new Date().toLocaleString("zh-CN") });
+    localStorage.setItem(VH_KEY, JSON.stringify(h.slice(-50)));
+    window.__agMiscTouch && window.__agMiscTouch();
+    area.innerHTML = '<div class="card" style="border-color:rgba(16,185,129,.5);text-align:center;padding:22px">'
+      + '<div style="font-size:36px;font-weight:900;color:var(--accent2)">'+vq.ok+' / '+vq.bank.length+'</div>'
+      + '<div class="hint" style="margin:8px 0 14px">本轮变位练习完成 · 已计入历史</div>'
+      + '<button class="btn ghost" data-act="vqClose">收起</button> '
+      + '<button class="btn" data-act="vqStart">再来一轮（12 题）</button></div>';
+    vqHistText();
+    return;
   }
-  draw();
-};
+  var q = vq.bank[vq.qi];
+  var distr = D.verbQuiz.filter(function(x){ return x.ans !== q.ans; }).sort(function(){ return Math.random()-.5; }).slice(0, 3).map(function(x){ return x.ans; });
+  var opts = distr.concat([q.ans]).sort(function(){ return Math.random()-.5; });
+  var pct = Math.round(vq.qi / vq.bank.length * 100);
+  area.innerHTML = '<div class="card" style="border-color:rgba(16,185,129,.4)">'
+    + '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><span class="hint">第 '+(vq.qi+1)+' / '+vq.bank.length+' 题 · 已对 '+vq.ok+'</span>'
+    + '<div style="flex:1;height:6px;border-radius:3px;background:var(--card2);overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--accent);transition:width .3s"></div></div></div>'
+    + '<div style="font-size:17px;font-weight:700;margin:6px 0 2px">🎯 <b style="color:var(--accent2)">'+q.v+'</b> · '+q.tense+' · 主语 '+q.subj+'</div>'
+    + '<div class="hint" style="margin-bottom:12px">💡 '+q.hint+'</div>'
+    + opts.map(function(o){ return '<div class="opt" data-act="vqOpt" data-a="'+o+'" style="padding:12px 16px;font-size:14.5px">'+o+'</div>'; }).join("")
+    + '</div>';
+}
+
 
 /* ===== 每日一句（沿用 sp_daily 连续打卡）===== */
 function norm(t){
