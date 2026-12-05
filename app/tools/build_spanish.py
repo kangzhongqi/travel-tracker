@@ -561,6 +561,49 @@ function vqStart(){
   vq.qi = 0; vq.ok = 0; vq.done = false;
   vqDraw();
 }
+/* 干扰项引擎：四级策略，保证"四个选项同词根"——才是真正的变位测验
+   ① verbDict 同动词完整变位数组（pres / pretConj）
+   ② 规则动词按 -ar/-er/-ir 词尾规则生成全部人称（含 -car/-gar/-zar 正字法）
+   ③ 题库中同动词其他条目
+   ④ 同词尾规则动词同题库答案（极少触发） */
+var CONJ = (function(){
+  var map = {};
+  D.verbs.forEach(function(v){ map[v.v] = v; });
+  return map;
+})();
+function regStem(inf){ return inf.slice(0, -2); }
+function regPres(inf){
+  var st = regStem(inf), e = inf.slice(-2);
+  if(e === "ar") return [st+"o", st+"as", st+"a", st+"amos", st+"áis", st+"an"];
+  if(e === "er") return [st+"o", st+"es", st+"e", st+"emos", st+"éis", st+"en"];
+  return [st+"o", st+"es", st+"e", st+"imos", st+"ís", st+"en"];
+}
+function regPret(inf){
+  var st = regStem(inf), e = inf.slice(-2);
+  if(e === "ar"){
+    var yo = st.slice(-3) === "car" ? st.slice(0,-3)+"qué" : (st.slice(-3) === "gar" ? st.slice(0,-3)+"gué" : (st.slice(-3) === "zar" ? st.slice(0,-3)+"cé" : st+"é"));
+    return [yo, st+"aste", st+"ó", st+"amos", st+"asteis", st+"aron"];
+  }
+  return [st+"í", st+"iste", st+"ió", st+"imos", st+"isteis", st+"ieron"];
+}
+function vqDistract(q){
+  var isPret = q.tense.indexOf("pret") >= 0;
+  var inf = CONJ[q.v];
+  var forms = null;
+  if(inf){
+    if(!isPret && inf.pres && inf.pres.length === 6) forms = inf.pres.slice();
+    if(isPret && Array.isArray(inf.pretConj) && inf.pretConj.length === 6) forms = inf.pretConj.slice();
+    if(!forms && inf.type !== "irr") forms = (isPret ? regPret(q.v) : regPres(q.v));
+  } else if(/(ar|er|ir)$/.test(q.v)){
+    forms = (isPret ? regPret(q.v) : regPres(q.v));
+  }
+  var pool = [];
+  function push(a){ if(a && a !== q.ans && pool.indexOf(a) < 0 && pool.length < 3) pool.push(a); }
+  (forms || []).forEach(push);
+  if(pool.length < 3){ D.verbQuiz.forEach(function(x){ if(x.v === q.v) push(x.ans); }); }
+  if(pool.length < 3){ D.verbQuiz.forEach(function(x){ if(x.v !== q.v && x.v.slice(-2) === q.v.slice(-2)) push(x.ans); }); }
+  return pool.slice(0, 3);
+}
 function vqDraw(){
   var area = document.getElementById("verbQuizArea");
   if(!area) return;
@@ -579,7 +622,7 @@ function vqDraw(){
     return;
   }
   var q = vq.bank[vq.qi];
-  var distr = D.verbQuiz.filter(function(x){ return x.ans !== q.ans; }).sort(function(){ return Math.random()-.5; }).slice(0, 3).map(function(x){ return x.ans; });
+  var distr = vqDistract(q);
   var opts = distr.concat([q.ans]).sort(function(){ return Math.random()-.5; });
   var pct = Math.round(vq.qi / vq.bank.length * 100);
   area.innerHTML = '<div class="card" style="border-color:rgba(16,185,129,.4)">'
