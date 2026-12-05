@@ -625,11 +625,14 @@ function vqDraw(){
   var distr = vqDistract(q);
   var opts = distr.concat([q.ans]).sort(function(){ return Math.random()-.5; });
   var pct = Math.round(vq.qi / vq.bank.length * 100);
+  var tenseZh = q.tense.indexOf("pret") >= 0 ? "简单过去时" : "现在时";
+  var subjZh = { yo: "我", "tú": "你", "él": "他", ella: "她", usted: "您", nosotros: "我们", nosotras: "我们", vosotros: "你们", vosotras: "你们", ellos: "他们", ellas: "她们", ustedes: "诸位" }[q.subj] || q.subj;
+  var verbZh = CONJ[q.v] && CONJ[q.v].t ? CONJ[q.v].t : "";
   area.innerHTML = '<div class="card" style="border-color:rgba(16,185,129,.4)">'
     + '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><span class="hint">第 '+(vq.qi+1)+' / '+vq.bank.length+' 题 · 已对 '+vq.ok+'</span>'
     + '<div style="flex:1;height:6px;border-radius:3px;background:var(--card2);overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--accent);transition:width .3s"></div></div></div>'
-    + '<div style="font-size:17px;font-weight:700;margin:6px 0 2px">🎯 <b style="color:var(--accent2)">'+q.v+'</b> · '+q.tense+' · 主语 '+q.subj+'</div>'
-    + '<div class="hint" style="margin-bottom:12px">💡 '+q.hint+'</div>'
+    + '<div style="font-size:17px;font-weight:700;margin:10px 0 2px">🎯 <b style="color:var(--accent2)">'+q.v+'</b><span style="color:var(--accent2)">'+(verbZh ? '（'+verbZh+'）' : '')+'</span></div>'
+    + '<div style="font-size:16px;font-weight:700;margin:2px 0 12px">请写出它的<span style="color:var(--accent2)">'+tenseZh+'</span>变位 · 主语：<span style="color:var(--accent2)">'+subjZh+'</span></div>'
     + opts.map(function(o){ return '<div class="opt" data-act="vqOpt" data-a="'+o+'" style="padding:12px 16px;font-size:14.5px">'+o+'</div>'; }).join("")
     + '</div>';
 }
