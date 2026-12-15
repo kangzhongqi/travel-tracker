@@ -233,6 +233,8 @@ COURSES = [U1, U2, U3, U4]
 import json as _json, os as _os
 _u5 = _json.load(open(_os.path.join(_os.path.dirname(__file__), "units", "u5.json"), encoding="utf-8"))
 COURSES.append(_u5)
+_u6 = _json.load(open(_os.path.join(_os.path.dirname(__file__), "units", "u6.json"), encoding="utf-8"))
+COURSES.append(_u6)
 
 # ============ 纸本教材风模板 ============
 PAGE_CSS = """
@@ -500,7 +502,7 @@ def build_course(u):
     data = normalize_bad_chars(data)
     html = PAGE_TMPL.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     html = html.replace("__BUILD__", BUILD)
-    html = html.replace("__LOCAL__", "第一册 · 1-5 / 16 课")
+    html = html.replace("__LOCAL__", "第一册 · 1-6 / 16 课")
     html = html.replace("__U__", u["unit"]).replace("__T__", u["title"])
     fp = f"{R}/xiandai-{u['n']}.html"
     open(fp, "w", encoding="utf-8").write(html)
@@ -593,8 +595,20 @@ idx = """<!DOCTYPE html>
     <span class="bookmark">现代西班牙语</span>
     <h1>辅助学习课程 <em>第一册</em></h1>
   </div>
-  <p class="subline">按现西教材五板块（交际 → 课文 → 词汇 → 语法语音 → 练习）交互化 · 已完成 <b>5 / 16 课</b>，逐课扩展中 · 学习标记自动云同步</p>
+  <p class="subline">按现西教材五板块（交际 → 课文 → 词汇 → 语法语音 → 练习）交互化 · 已完成 <b>6 / 16 课</b>，逐课扩展中 · 学习标记自动云同步</p>
 __CARDS__
+  <a class="course" href="xiandai-practice.html" style="border-left-color:var(--warn)">
+    <span class="no">练习中心</span>
+    <h2>大练习 / 小练习</h2>
+    <div class="f">覆盖 UNIDAD 1-6 全部变位与语法 · 大练习 20 题综合 + 小练习 10 题速练</div>
+    <div class="meta">即时判分 · 答案解析</div>
+  </a>
+  <a class="course" href="xiandai-knowledge.html" style="border-left-color:var(--danger)">
+    <span class="no">知识点速查</span>
+    <h2>命令式与核心语法</h2>
+    <div class="f">对标多邻国第四章 use commands · 命令式/否定命令/常用句型/语法速查</div>
+    <div class="meta">与课程 UNIDAD 1-6 联动</div>
+  </a>
   <p class="note">配套资源：《学生用书1》PDF · 官方课后答案 · 课文 MP3 · 视频课 164 课时（A1 阶段对应第一册）</p>
 </div>
 <script src="site-auth.js?v=4"></script>

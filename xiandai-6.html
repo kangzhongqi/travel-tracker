@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>现西第一册 · UNIDAD 6 · 第六课</title>
+<style>
+:root{--paper:#F5F0E4;--card:#FFFEF8;--ink:#2D2A24;--ink2:#57503F;--sub:#8B8271;--accent:#A63A2B;--accent2:#C05843;--wash:#F0E6D2;--border:#E2D8C2;--gold:#8B5E3C;--ok:#3E7C4F;--no:#B3402F;--warn:#B07C2A;--serif:"Songti SC","STSong","SimSun",serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 90% 60% at 50% -5%,rgba(166,58,43,.05),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:26px 22px 70px}
+.masthead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:4px double var(--gold);padding-bottom:14px;margin-bottom:18px}
+.back{color:var(--ink2);text-decoration:none;font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+.bookmark{font-family:var(--serif);font-size:13px;color:#fff;background:var(--accent);padding:6px 14px;border-radius:4px 4px 0 0;font-weight:700;letter-spacing:2px}
+h1{font-family:var(--serif);font-size:25px;font-weight:900;letter-spacing:1px;color:var(--ink)}
+h1 em{font-style:normal;color:var(--accent)}
+.subline{font-size:13.5px;color:var(--ink2);margin-top:8px;line-height:1.8}
+.subline b{color:var(--gold)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab{padding:9px 16px;border:1px solid var(--border);background:var(--card);color:var(--ink2);font-size:14px;cursor:pointer;border-radius:0 0 10px 10px;border-top:3px solid var(--gold);opacity:.85;font-family:var(--serif);font-weight:700}
+.tab.on{color:var(--accent);border-top-color:var(--accent);background:#fff}
+.panel{display:none;animation:fadeIn .3s}
+.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:0 2px 6px rgba(90,70,40,.06)}
+.card h3{font-family:var(--serif);font-size:17px;color:var(--ink);margin-bottom:10px;padding-left:12px;border-left:4px solid var(--accent)}
+.hint{font-size:13px;color:var(--sub);line-height:1.8}
+.tline{padding:11px 14px;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;margin-bottom:7px;cursor:pointer;background:#fff;transition:all .15s}
+.tline:hover{border-color:var(--gold);background:var(--wash)}
+.tline .spk{font-family:var(--serif);font-size:12px;color:var(--accent);font-weight:800;margin-right:10px;min-width:64px;display:inline-block}
+.tline .es{font-size:15.5px;line-height:1.75}
+.tline .zh{display:none;font-size:13.5px;color:var(--ink2);margin-top:6px;padding-top:6px;border-top:1px dashed var(--border)}
+.tline.open .zh{display:block}
+.mono{padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;background:#fff;font-size:15.5px;line-height:2;cursor:pointer}
+.mono .zh{display:none;font-size:13.5px;color:var(--ink2);margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);line-height:1.9}
+.mono.open .zh{display:block}
+.showall{font-size:13px;color:var(--accent);cursor:pointer;padding:5px 14px;border:1px solid var(--accent);border-radius:999px;display:inline-block;margin-top:8px;background:#fff}
+.vrow{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;background:#fff}
+.vrow:hover{background:var(--wash)}
+.vrow.m1 .es{color:var(--ok)} .vrow.m2 .es{color:var(--warn)} .vrow.m3 .es{color:var(--no)}
+.vrow .es{font-size:15.5px;font-weight:700;min-width:150px}
+.vrow .pos{font-size:12px;color:var(--sub);min-width:80px;font-style:italic}
+.vrow .zh{font-size:14px;color:var(--ink2);flex:1}
+.vrow .mark{font-size:14px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:12.5px}
+.stat span{padding:5px 12px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--ink2)}
+.gcard{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:18px 20px;cursor:pointer;margin-bottom:12px}
+.gcard:hover{border-color:var(--gold)}
+.gcard .gt{font-family:var(--serif);font-size:16.5px;font-weight:900;color:var(--accent);margin-bottom:6px}
+.gcard .gs{font-size:12px;color:var(--sub)}
+.gcard .gp{font-size:14.5px;color:var(--ink2);line-height:2;display:none}
+.gcard.open .gp{display:block}
+.gcard.open .gs{display:none}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;background:#fff}
+.tbl th,.tbl td{padding:10px 14px;border:1px solid var(--border);text-align:left}
+.tbl th{font-family:var(--serif);background:var(--wash);color:var(--ink2);font-size:13px}
+.tbl td{color:var(--ink2);font-size:14.5px}
+.tbl td.vf{color:var(--accent);font-weight:800;font-family:var(--serif)}
+.exitem{padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fff}
+.exitem .stem{font-size:15px;line-height:1.9}
+.exitem .stem b{color:var(--accent)}
+input.q{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink);font-size:15px;outline:none;margin:4px 0;font-family:inherit}
+input.q:focus{border-color:var(--accent);background:#fff}
+.dline{padding:9px 12px;border-left:3px solid var(--gold);margin-bottom:6px;font-size:14.5px;line-height:2;color:var(--ink2);background:#fff;border-radius:0 8px 8px 0}
+.dline b{color:var(--accent)}
+.exp{margin-top:8px;padding:10px 14px;border-radius:8px;background:var(--wash);border-left:3px solid var(--gold);font-size:13.5px;color:var(--ink2);line-height:1.9}
+.exp b{color:var(--accent)}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent)}
+.note{font-size:12px;color:var(--sub);margin-top:18px;text-align:center;line-height:1.9;border-top:1px solid var(--border);padding-top:14px}
+.empty{text-align:center;color:var(--sub);font-size:14px;padding:20px 0}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media print{.tabs,.back{display:none!important}}
+</style>
+</head>
+<body data-build="20261215-2212">
+<div class="wrap">
+  <div class="masthead">
+    <a class="back" href="xiandai.html">← 课程目录</a>
+    <span class="bookmark">现西第一册</span>
+    <h1>UNIDAD 6 · 第六课 <em>建议与请求 · Hora de almorzar</em></h1>
+    <span class="showall" style="margin-left:auto">第一册 · 1-6 / 16 课</span>
+  </div>
+  <p class="subline" id="funciones"></p>
+
+  <div class="tabs">
+    <button class="tab on" data-p="texto">📖 课文精读</button>
+    <button class="tab" data-p="vocab">🃏 词汇表</button>
+    <button class="tab" data-p="gram">📐 语法精讲</button>
+    <button class="tab" data-p="fone">🔊 语音语调</button>
+    <button class="tab" data-p="ej">✏️ 课后练习</button>
+  </div>
+
+  <div class="panel on" id="p-texto"></div>
+  <div class="panel" id="p-vocab"></div>
+  <div class="panel" id="p-gram"></div>
+  <div class="panel" id="p-fone"></div>
+  <div class="panel" id="p-ej"></div>
+
+  <p class="note">📘 素材来源：《现代西班牙语 学生用书1》（董燕生/刘建，外研社）本地教材 + 官方课后答案 · 教学法：变位脱口而出 / 课后练习反复操练<br>数据存本机浏览器（键 xd_uUNIDAD 6 · 第六课） · build 20261215-2212</p>
+</div>
+<script>
+window.XD = {"n":6,"unit":"UNIDAD 6 · 第六课","title":"建议与请求 · Hora de almorzar","funciones":["提出建议","表达请求"],"textos":[{"no":"6-1","title":"Hora de almorzar","actors":["Pablo","Gloria"],"lines":[["Pablo","¿Qué lees, Gloria?","你在读什么，葛洛丽亚¡"],["Gloria","Una novela de Vargas Llosa.","一本巴尔加斯·略萨的小说。"],["Pablo","Es un escritor peruano, ¿verdad? Me gustan sus novelas.","他是秘鲁作家，对吧¡我喜欢他的小说。"],["Gloria","Me encanta su estilo moderno.","我迷上他现代的风格了。"],["Pablo","Mira, es mediodía, hora de almorzar. ¿Por qué no recoges tus cosas y las metes en tu mochila? Vamos a comer algo. Tengo mucha hambre.","看，中午了，该吃午饭了。你怎么不收好东西装进背包¡我们去吃点东西吧。我很饿。"],["Gloria","Yo también un poco, pero antes quiero beber algo. Tengo mucha sed.","我也有点，但之前我想喝点东西。我很渴。"],["Pablo","Por casualidad, tengo una botella de agua. ¿La quieres coger?","碰巧我有一瓶水。你要拿吗¡"],["Gloria","Sí, gracias, Pablo.","好，谢了，帕布罗。"],["Pablo","De nada.","不客气。"],["Gloria","Pero, ¿dónde vamos a almorzar? ¿En la cafetería del campus?","那我们去哪吃午饭¡校园咖啡馆¡"],["Pablo","No, allí no. Cerca de aquí hay un pequeño restaurante. ¿Vamos allá?","不，那里不行。这附近有家小餐馆。我们去那儿¡"],["Gloria","Vamos.","走吧。"]]},{"no":"6-2","title":"Limpieza","actors":[],"mono":"Beatriz acaba de tener una fiesta con sus amigos. Después de despedirse de los invitados, regresa a la sala y la encuentra muy sucia y desarreglada. No le gustan la suciedad ni el desorden. Entonces se pone a trabajar. Primero retira los platos, los vasos y las copas y los lleva a la cocina para lavarlos un poco más tarde. Luego recoge los libros, los periódicos y las revistas para ponerlos después en la estantería. Toma un trapo mojado y friega con él las mesas y las sillas. Cuando termina, coge una escoba y comienza a barrer. Por último, saca una fregona y la pasa por todo el suelo. Al verlo todo limpio y arreglado, dice: ¿Qué contenta me siento! Ahora puedo descansar. Se sienta en el sofá. Saca una revista de la estantería y se pone a leer. Pero justo en este momento alguien llama a la puerta. Beatriz tiene que levantarse para ir a ver quién es.","monoZh":"贝阿特丽斯刚和朋友们办完聚会。送走客人回到客厅，发现又脏又乱。她不喜欢脏和乱。于是开始干活。先端走盘子杯子和酒具拿去厨房待会儿再洗。然后收拾书报杂志放回书架。拿湿抹布擦桌擦椅。扫完拿起扫帚开始扫。最后拿出墩布拖遍全屋。看到一切干净整齐，她说：「多高兴啊¡现在可以歇了。」坐上沙发，从书架拿本杂志读起来。但就在这时有人敲门。贝阿特丽斯得起身去看看是谁。"}],"vocab":[["novela","f.","小说"],["Vargas Llosa","","巴尔加斯·略萨"],["escritor, ra","m., f.","作家"],["gustar","intr.","使……喜欢"],["encantar","intr.","使……着迷"],["estilo","m.","风格"],["moderno, na","adj.","现代的"],["mirar","tr.","看"],["mediod￭a","m.","中午"],["recoger","tr.","收起，拾起"],["meter","tr.","装进，塞进"],["mochila","f.","双肩背包"],["hambre","f.","饥饿"],["sed","f.","渴"],["por casualidad","loc. adv.","偶然，凑巧"],["botella","f.","瓶子"],["coger","tr.","拿起"],["cafetería","f.","咖啡馆"],["cerca","adv.","近"],["pequeño, ￱a","adj.","小的"],["limpieza","f.","扫除"],["acabar de + inf.","","刚刚"],["fiesta","f.","聚会，节日"],["despedirse (de)","prnl.","告别"],["encontrar","tr.","找到，遇到"],["sucio, cia","adj.","脏的"],["desarreglado, da","adj.","乱七八糟"],["suciedad","f.","脏（的状况）"],["ni","conj.","y 的否定形式"],["desorden","m.","无秩序"],["retirar","tr.","撤下，拿走"],["vaso","m.","杯子"],["lavar","tr.","清洗"],["libro","m.","书"],["periódico","m.","报纸"],["revista","f.","杂志"],["poner","tr.","放"],["estantería","f.","架子，书架"],["trapo","m.","抹布"],["mojado, da","p. p.","湿的"],["fregar","tr.","擦"],["silla","f.","椅子"],["cuando","conj.","当……时"],["escoba","f.","扫帚"],["barrer","tr.","扫"],["por último","loc. adv.","最后"],["sacar","tr.","取出"],["fregona","f.","墩布"],["pasar","tr.","过（时间/空间）"],["suelo","m.","地面"],["limpio, pia","adj.","干净"],["arreglado, da","p. p.","整理好的"],["sentirse","prnl.","感觉"],["sofé","m.","沙发"],["justo","adv.","恰好"],["momento","m.","时候"],["alguien","pron.","有人"],["puerta","f.","门"]],"gramatica":[{"t":"第二变位规则动词（-er/-ir）现在时变位","body":"-er：yo -o / tú -es / él -e / nosotros -emos / vosotros -éis / ellos -en（leer→leo, lees, lee, leemos, leéis,leen）；-ir：yo -o / tú -es / él -e / nosotros -imos / vosotros -ís / ellos -en（vivir→vivo, vives, vive, vivimos, vivís, viven）。"},{"t":"gustar / encantar 特殊用法","body":"主语是受事（使人喜欢的事物），人称代词是间接宾语：¿Te gustan sus novelas? Me encanta su estilo. 单复数取决于受事主语：A Luis le gusta almorzar. A Susana y a Gloria les encanta este estilo."},{"t":"动词 COGER 变位（g→j 正字法）","body":"cojo / coges / coge / cogemos / cogéis / cogen。第一人称单数 g→j 保持发音。recoger 同理。"},{"t":"六个不规则动词现在时变位","body":"DESPEDIRSE（me despido…）、ENCONTRAR（encuentro…）、FREGAR（friego…）、PONER（pongo…）、SENTIRSE（me siento…）、VER（veo…）。变位表见下方。"},{"t":"连接词 CUANDO 与疑问副词 CUÁNDO","body":"cuando 引导时间从句（Cuando termina, coge una escoba.）；cuándo 引导特殊疑问句（¿Cuándo empieza la fiesta?）。"},{"t":"基数词 21-50","body":"veintiuno 二十一、veintidós 二十二…veintinueve 二十九；treinta 三十、cuarenta 四十、cincuenta 五十。21-29 可连写可分写，31 以上一般分写。"},{"t":"不定代词 NADA","body":"表「什么都没有」，可放动词前（Nada hay en la sala.）或动词后（需配 no：No hay nada.）。"}],"fonetica":[{"t":"二重元音 au / eu / ou","body":"au（aulas、jaula）、eu（eutanasia、feudo）、ou（ouro、bou）。二重元音算一个音节。"},{"t":"三重元音 iai / iei / ioi / iau / uay / uey / uau","body":"三重元音由三个元音组成一个音节：iai（cambiaba）、iei（estudie）、ioi（odio）、iau（cambiara）、uay（muy）、uey（buey）、uau（cacahuates）。"},{"t":"辅音连缀 (IV)","body":"词首或元音之间的相邻辅音（fl、fr、cl、cr、pl、pr、br 等）快速过渡：flaco、tres、claro、plato、primero。"}],"ejercicios":[{"type":"fill","title":"练习一 · 补全单词字母（动词变位）","items":[["rec__g__（收拾）","recoge"],["__contrar（找到）","encuentra"],["fr__gar（擦）","friego"],["p__ner（放）","poner"],["m__ sent__（感觉）","me siento"],["v__r（看）","ver"]]},{"type":"blank","title":"练习二 · 建议与请求填空","dialog":[["Pablo:","Mira, es mediodía. ¿Por qué no ______ tus cosas y las metes en tu mochila?","recoges"],["Gloria:","Yo también tengo hambre. Pero antes quiero ______ algo. Tengo mucha sed.","beber"],["Pablo:","Por casualidad, tengo una botella de agua. ¿La ______ coger?","quieres"],["Gloria:","﾿Dónde vamos a almorzar? ¿En la ______ del campus?","cafetería"],["Pablo:","Cerca de aquí hay un ______ restaurante. ¿Vamos allá?","pequeño"]]},{"type":"oral","title":"练习三 · 口头问答（参考答案）","qa":[["□ ¿Qué lees, Gloria?","■ Una novela de Vargas Llosa."],["□ ¿Te gustan sus novelas?","■ Sí, me gustan mucho."],["□ ¿Cuándo empieza la fiesta?","■ A las nueve."],["□ ¿Qué hay en la sala?","■ No hay nada."]]}],"conj":[{"title":"IR 现在时变位（完全不规则）","rows":[["yo","voy","Voy al instituto."],["tú","vas","¿Adónde vas?"],["él/ella/usted","va","Él va al colegio."],["nosotros(as)","vamos","Vamos al hospital."],["vosotros(as)","vais","¿Vais a la universidad?"],["ellos/ustedes","van","Van a la escuela."]],"note":"a + el 缩合为 al。"},{"title":"非重读物主形容词速查","rows":[["我的","mi / mis","mis padres"],["你的","tu / tus","tu novio"],["他/她/您的","su / sus","sus amigos"],["我们的","nuestro/a/s/as","nuestra habitación"],["你们的","vuestro/a/s/as","vuestro dormitorio"],["他们的/诸位的","su / sus","sus hermanos"]],"note":"nuestro/vuestro 随名词变性数，其余只变数。"}]};
+</script>
+<script>
+
+(function(){
+var D = window.XD;
+document.getElementById("funciones").innerHTML = "交际功能：" + D.funciones.map(function(f){ return "<b>" + f + "</b>"; }).join(" · ");
+
+document.querySelectorAll(".tab").forEach(function(t){
+  t.onclick = function(){
+    document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("on"); });
+    t.classList.add("on");
+    document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("on"); });
+    document.getElementById("p-" + t.dataset.p).classList.add("on");
+  };
+});
+
+/* 课文精读 */
+var pT = document.getElementById("p-texto");
+var h = "";
+D.textos.forEach(function(tx, i){
+  h += '<div class="card"><h3>' + tx.no + ' · ' + tx.title + '</h3>';
+  if(tx.actors && tx.actors.length) h += '<div class="hint" style="margin-bottom:10px">出场：' + tx.actors.join(' / ') + ' · 点击句子显示中文</div>';
+  if(tx.intro) h += '<div class="tline"><span class="es">' + tx.intro + '</span><span class="zh">' + tx.introZh + '</span></div>';
+  if(tx.mono){ h += '<div class="mono"><span class="es">' + tx.mono + '</span><span class="zh">' + tx.monoZh + '</span></div>'; }
+  (tx.lines || []).forEach(function(l){
+    h += '<div class="tline"><span class="spk">' + l[0] + '</span><span class="es">' + l[1] + '</span><span class="zh">' + l[2] + '</span></div>';
+  });
+  h += '<span class="showall" data-a="' + i + '">⇕ 显示全部中文</span></div>';
+});
+pT.innerHTML = h;
+pT.querySelectorAll(".tline, .mono").forEach(function(el){ el.onclick = function(){ el.classList.toggle("open"); }; });
+pT.querySelectorAll(".showall").forEach(function(b){
+  b.onclick = function(){
+    var box = b.parentNode.querySelectorAll(".tline, .mono");
+    var anyClosed = Array.prototype.some.call(box, function(x){ return !x.classList.contains("open"); });
+    box.forEach(function(x){ x.classList.toggle("open", anyClosed); });
+    b.textContent = anyClosed ? "⇕ 隐藏全部中文" : "⇕ 显示全部中文";
+  };
+});
+
+/* 词汇表 */
+var VKEY = "xd_u" + D.n + "_vocab";
+function vload(){ try{ return JSON.parse(localStorage.getItem(VKEY)) || {} }catch(e){ return {} } }
+var VM = vload();
+var pV = document.getElementById("p-vocab");
+function renderVocab(){
+  var c = [0, 0, 0, 0];
+  D.vocab.forEach(function(w){ c[VM[w[0]] || 0]++; });
+  var h2 = '<div class="card"><h3>VOCABULARIO · 本课词汇（' + D.vocab.length + ' 条）</h3>'
+    + '<div class="hint">点击词条循环标记：未标 → ✅ 认识 → 🟡 模糊 → ❌ 不认识（与遗忘曲线复习联动的前提，先本地）</div>'
+    + '<div class="stat"><span style="color:var(--ok)">✅ ' + c[1] + '</span><span style="color:var(--warn)">🟡 ' + c[2] + '</span><span style="color:var(--no)">❌ ' + c[3] + '</span><span>未标 ' + c[0] + '</span>'
+    + '<span style="flex:100%"></span><span class="showall" id="vreset">重置标记</span></div></div>'
+    + '<div class="card" style="padding:6px 0">';
+  D.vocab.forEach(function(w){
+    var lv = VM[w[0]] || 0;
+    h2 += '<div class="vrow m' + lv + '" data-w="' + w[0] + '"><span class="es">' + w[0] + '</span><span class="pos">' + (w[1] || "—") + '</span><span class="zh">' + w[2] + '</span><span class="mark">' + ["", "✅", "🟡", "❌"][lv] + '</span></div>';
+  });
+  h2 += '</div>';
+  pV.innerHTML = h2;
+  pV.querySelectorAll(".vrow").forEach(function(r){
+    r.onclick = function(){
+      var w = r.dataset.w;
+      VM[w] = ((VM[w] || 0) + 1) % 4;
+      if(VM[w] === 0) delete VM[w];
+      localStorage.setItem(VKEY, JSON.stringify(VM));
+      renderVocab();
+    };
+  });
+  document.getElementById("vreset").onclick = function(){
+    if(confirm("重置本课全部标记？")){ VM = {}; localStorage.setItem(VKEY, "{}"); renderVocab(); }
+  };
+}
+renderVocab();
+
+/* 语法 + 语音 */
+function renderCards(panelId, list){
+  var p = document.getElementById(panelId);
+  p.innerHTML = list.map(function(g){
+    return '<div class="gcard"><div class="gt">' + g.t + '</div><div class="gs">🃏 点击展开</div><div class="gp">' + g.body + '</div></div>';
+  }).join("");
+  p.querySelectorAll(".gcard").forEach(function(c){ c.onclick = function(){ c.classList.toggle("open"); }; });
+}
+renderCards("p-gram", D.gramatica);
+renderCards("p-fone", D.fonetica);
+
+/* 变位表（语法区追加） */
+if(D.conj){
+  var pg = document.getElementById("p-gram");
+  D.conj.forEach(function(c){
+    var hT = '<div class="card"><h3>' + c.title + '</h3><table class="tbl"><tr><th>人称</th><th>变位</th>' + (c.ex ? "<th>例句</th>" : "") + "</tr>";
+    c.rows.forEach(function(r){
+      hT += "<tr><td>" + r[0] + '</td><td class="vf">' + r[1] + "</td>" + (c.ex ? "<td>" + (r[2] || "") + "</td>" : "") + "</tr>";
+    });
+    pg.insertAdjacentHTML("beforeend", hT + "</table>" + (c.note ? '<div class="hint" style="margin-top:6px">' + c.note + "</div>" : "") + "</div>");
+  });
+}
+
+/* 课后练习 */
+var pE = document.getElementById("p-ej");
+function norm(t){ return String(t).toLowerCase().replace(/[\s\-\u2013]/g, "").replace(/á/g, "a").replace(/é/g, "e").replace(/í/g, "i").replace(/ó/g, "o").replace(/ú/g, "u"); }
+var hE = "";
+D.ejercicios.forEach(function(ex, i){
+  hE += '<div class="card"><h3>' + ex.title + "</h3>";
+  if(ex.type === "plural" || ex.type === "syllable" || ex.type === "fill" || ex.type === "hourfill"){
+    var label = ex.type === "plural" ? "复数形式" : (ex.type === "syllable" ? "音节划分（用 - 分隔）" : (ex.type === "hourfill" ? "西语钟点表达" : "完整拼写"));
+    ex.items.forEach(function(it, j){
+      hE += '<div class="exitem"><div class="stem">→ <b>' + it[0] + "</b></div>"
+        + '<input class="q" id="ei-' + i + "-" + j + '" placeholder="输入' + label + '，回车判定">'
+        + '<div class="exp" id="ef-' + i + "-" + j + '" style="display:none"></div></div>';
+    });
+  } else if(ex.type === "blank"){
+    ex.dialog.forEach(function(l){
+      if(!l[1]){ hE += '<div class="dline"><b>' + l[0] + "</b> " + (l[1] || "") + "</div>"; return; }
+      var parts = l[1].split("______");
+      var anss = l[2].split("|");
+      hE += '<div class="dline"><b>' + l[0] + "</b> ";
+      parts.forEach(function(p, k){
+        hE += p;
+        if(k < parts.length - 1){
+          hE += '<input class="q qb" data-ans="' + anss[Math.min(k, anss.length - 1)] + '" style="display:inline-block;width:130px;padding:5px 10px;margin:0 4px" placeholder="？">';
+        }
+      });
+      hE += "</div>";
+    });
+  } else if(ex.type === "oral"){
+    ex.qa.forEach(function(q){ hE += '<div class="dline">' + q[0] + '<br>➜ <b>' + q[1] + "</b></div>"; });
+    hE += '<div class="hint" style="margin-top:8px">先自己口头完成再对照参考答案；听写配合教材 MP3。</div>';
+  }
+  hE += "</div>";
+});
+pE.innerHTML = hE;
+D.ejercicios.forEach(function(ex, i){
+  if(ex.type === "plural" || ex.type === "syllable" || ex.type === "fill" || ex.type === "hourfill"){
+    ex.items.forEach(function(it, j){
+      var inp = document.getElementById("ei-" + i + "-" + j);
+      var fb = document.getElementById("ef-" + i + "-" + j);
+      function judge(){
+        var ok = inp.value.trim() !== "" && norm(inp.value) === norm(it[1]);
+        fb.style.display = "block";
+        fb.innerHTML = ok ? "<b>✅ 正确</b>" : "<b>❌</b> 正确答案：<b>" + it[1] + "</b>";
+        inp.style.borderColor = ok ? "var(--ok)" : "var(--no)";
+      }
+      inp.addEventListener("keyup", function(e){ if(e.key === "Enter") judge(); });
+      inp.addEventListener("blur", function(){ if(inp.value.trim()) judge(); });
+    });
+  }
+});
+pE.querySelectorAll(".qb").forEach(function(q){
+  q.addEventListener("keyup", function(e){
+    if(e.key !== "Enter") return;
+    var ok = q.value.trim() !== "" && norm(q.value) === norm(q.dataset.ans);
+    q.style.borderColor = ok ? "var(--ok)" : "var(--no)";
+    if(!ok) q.placeholder = q.dataset.ans;
+  });
+});
+})();
+
+</script>
+<script>
+(function(){
+  var VER = "20261215-2212";
+  var el = document.createElement('div');
+  el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147482000;display:none;font-size:12.5px;font-family:-apple-system,"PingFang SC",sans-serif;background:rgba(166,58,43,.12);color:#A63A2B;border:1px solid rgba(166,58,43,.5);border-radius:10px;padding:9px 16px;cursor:pointer';
+  el.textContent = '🔁 检测到新版本 · 点击刷新';
+  el.onclick = function(){ location.reload(); };
+  document.body.appendChild(el);
+  fetch(location.pathname, { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+    var m = t.match(/data-build="([^"]+)"/);
+    if(m && m[1] !== VER) el.style.display = 'block';
+  }).catch(function(){});
+})();
+</script>
+<script src="site-auth.js?v=4"></script>
+</body>
+</html>
