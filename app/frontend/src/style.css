@@ -1,7 +1,7 @@
-:root{--bg:#090d15;--card:#111827;--card2:#1a2235;--text:#e5e7eb;--text2:#9ca3af;--text3:#6b7280;--border:#1f2937;--accent:#10b981;--accent2:#34d399;--danger:#f87171;--warn:#fbbf24;--radius:16px}
+:root{--bg:#F5EFE3;--card:#FFFDF5;--card2:#EFE6D4;--text:#2B2620;--text2:#6E6455;--text3:#9A8F7E;--border:#E2D7C1;--accent:#1D4E89;--accent2:#3B76B5;--danger:#B3402F;--warn:#B07C2A;--radius:16px;--serif:"Songti SC","STSong","SimSun",serif}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(16,185,129,.06),transparent 70%)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(29,78,137,.05),transparent 70%)}
 #app{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:24px 20px 60px}
 .topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--text2);text-decoration:none;font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card)}

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>金融知识测评 · Agent 版</title>
 <style>
-:root{--bg:#090d15;--card:#111827;--card2:#1a2235;--text:#e5e7eb;--text2:#9ca3af;--text3:#6b7280;--border:#1f2937;--accent:#10b981;--accent2:#34d399;--danger:#f87171;--warn:#fbbf24;--radius:16px}
+:root{--bg:#F5EFE3;--card:#FFFDF5;--card2:#EFE6D4;--text:#2B2620;--text2:#6E6455;--text3:#9A8F7E;--border:#E2D7C1;--accent:#1D4E89;--accent2:#3B76B5;--danger:#B3402F;--warn:#B07C2A;--radius:16px}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(16,185,129,.06),transparent 70%)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(29,78,137,.05),transparent 70%)}
 .container{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:24px 20px 60px}
 .topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--text2);text-decoration:none;font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
@@ -40,13 +40,13 @@ h1 .grad{background:linear-gradient(135deg,#e5e7eb 20%,var(--accent2) 80%);-webk
 .q .stem{font-size:14px;font-weight:600;line-height:1.6;margin-bottom:12px}
 .opt{display:block;padding:10px 14px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;font-size:13px;color:var(--text2);cursor:pointer;transition:all .15s;line-height:1.5}
 .opt:hover{border-color:var(--accent)}
-.opt.sel{border-color:var(--accent);background:rgba(16,185,129,.1);color:var(--text)}
+.opt.sel{border-color:var(--accent);background:rgba(29,78,137,.06);color:var(--text)}
 .opt.right{border-color:var(--accent);background:rgba(16,185,129,.12);color:var(--accent2)}
 .opt.wrong{border-color:var(--danger);background:rgba(248,113,113,.08);color:var(--danger)}
 .exp{display:none;margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--card2);border-left:3px solid var(--accent);font-size:12px;color:var(--text2);line-height:1.7}
 .exp b{color:var(--accent2)}
 .exp.show{display:block}
-.tag2{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(16,185,129,.1);color:var(--accent2)}
+.tag2{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(29,78,137,.06);color:var(--accent2)}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .kcard{perspective:1000px;cursor:pointer;height:180px}
 .kin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s}
@@ -57,7 +57,7 @@ h1 .grad{background:linear-gradient(135deg,#e5e7eb 20%,var(--accent2) 80%);-webk
 .kback{transform:rotateY(180deg);background:var(--card2);border-color:var(--accent);align-items:stretch;justify-content:flex-start;text-align:left;overflow:auto}
 .kback .kt{font-size:14px;color:var(--accent2)}
 .kback .kd{font-size:12px;color:var(--text2);line-height:1.7;font-weight:400}
-.scorebox{text-align:center;padding:28px;border:1px solid var(--accent);border-radius:var(--radius);background:rgba(16,185,129,.06);margin-bottom:18px}
+.scorebox{text-align:center;padding:28px;border:1px solid var(--accent);border-radius:var(--radius);background:rgba(29,78,137,.05);margin-bottom:18px}
 .scorebox .big{font-size:42px;font-weight:900;color:var(--accent2)}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border)}
