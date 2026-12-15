@@ -1,0 +1,617 @@
+{
+ "n": 9,
+ "unit": "UNIDAD 9 · 第九课",
+ "title": "指路与问路 · Indicando el camino",
+ "funciones": [
+  "电话寒暄",
+  "问路指路",
+  "告知方位"
+ ],
+ "textos": [
+  {
+   "no": "9-1",
+   "title": "Indicando el camino",
+   "actors": [
+    "Bella",
+    "Rita"
+   ],
+   "lines": [
+    [
+     "Bella",
+     "Hola, Rita, ya estoy fuera del hotel. ¿Qué hago?",
+     "你好，丽塔，我已经在酒店外面了。我该怎么办？"
+    ],
+    [
+     "Rita",
+     "Mira hacia la izquierda. ¿Ves una parada de autobús? Allí, toma la línea 674.",
+     "看左边。你看到公交站了吗？在那儿，坐 674 路。"
+    ],
+    [
+     "Bella",
+     "Veo ahí un autobús. Voy corriendo, a ver si alcanzo.",
+     "我看到那边一辆公交。我跑着去，看能不能赶上。"
+    ],
+    [
+     "Rita",
+     "Eso, corre rápido. Apéate en la parada Tres Pinos. Entra en la estación del metro y coge la línea 12 hasta La Biblioteca Nacional. Allí cerca hay una zona residencial llamada Aguas Claras. Yo vivo en el 1402, a la izquierda del edificio 11. ¿Está claro?",
+     "对，快跑。在三松站下车。进地铁站坐 12 路到国家图书馆。那附近有个住宅区叫清水。我住在 11 号楼左边 1402。清楚吗？"
+    ],
+    [
+     "Bella",
+     "Creo que sí. En todo caso, si me pierdo, te vuelvo a llamar.",
+     "我想是的。不管怎样，如果我迷路了，再打给你。"
+    ],
+    [
+     "Rita",
+     "Descuida. Nos vemos. Te espero.",
+     "放心。我们见。等我。"
+    ]
+   ]
+  },
+  {
+   "no": "9-2",
+   "title": "Secretaria y cliente",
+   "actors": [
+    "Cliente",
+    "Secretaria"
+   ],
+   "lines": [
+    [
+     "Cliente",
+     "Buenos días, señorita. Vengo con una delegación. Tenemos una entrevista con el señor gerente.",
+     "早上好，小姐。我随一个代表团来。我们和总经理有个会见。"
+    ],
+    [
+     "Secretaria",
+     "Buenos días. Bienvenidos. El señor gerente los espera en su oficina. Por favor, suban al piso 24. Al salir del ascensor, tomen a la derecha y avancen unos metros por el pasillo. Llamen en la segunda puerta de la izquierda, el número 2473.",
+     "早上好。欢迎。总经理在办公室等你们。请上 24 层。出电梯后向右，走过走廊几米。在左边第二个门，门牌 2473。"
+    ],
+    [
+     "Cliente",
+     "Muchas gracias. Yo quiero preguntarle otra cosa. Somos diez. ¿Podemos entrar todos a la oficina del gerente?",
+     "多谢。我还想问一件事。我们十个人。能都进总经理办公室吗？"
+    ],
+    [
+     "Secretaria",
+     "Lo siento. Solo pueden pasar cuatro, porque la oficina es muy pequeña.",
+     "抱歉。只能进四个人，因为办公室很小。"
+    ],
+    [
+     "Cliente",
+     "Está bien. Entonces ustedes seis, esperen aquí. Muchas gracias, señorita.",
+     "好的。那你们六位等这儿。多谢，小姐。"
+    ],
+    [
+     "Secretaria",
+     "Para servirlos.",
+     "为您服务。"
+    ]
+   ]
+  }
+ ],
+ "vocab": [
+  [
+   "minuto",
+   "m.",
+   "分（钟）"
+  ],
+  [
+   "fuera",
+   "adv.",
+   "在外面"
+  ],
+  [
+   "hacia",
+   "prep.",
+   "朝……（方向）"
+  ],
+  [
+   "izquierda",
+   "f.",
+   "左面"
+  ],
+  [
+   "parada",
+   "f.",
+   "公共汽车站"
+  ],
+  [
+   "línea",
+   "f.",
+   "线路"
+  ],
+  [
+   "correr",
+   "intr.",
+   "跑"
+  ],
+  [
+   "a ver si",
+   "",
+   "且看是不是"
+  ],
+  [
+   "alcanzar",
+   "tr.",
+   "赶上"
+  ],
+  [
+   "rápido",
+   "adv.",
+   "快"
+  ],
+  [
+   "apearse",
+   "prnl.",
+   "下（车等）"
+  ],
+  [
+   "pino",
+   "m.",
+   "松树"
+  ],
+  [
+   "estaci￳n",
+   "f.",
+   "（地铁，火车）站"
+  ],
+  [
+   "nacional",
+   "adj.",
+   "国家的"
+  ],
+  [
+   "zona",
+   "f.",
+   "地区"
+  ],
+  [
+   "residencial",
+   "adj.",
+   "住宅的"
+  ],
+  [
+   "claro",
+   "adv./adj.",
+   "清楚；明亮"
+  ],
+  [
+   "edificio",
+   "m.",
+   "楼房"
+  ],
+  [
+   "creer",
+   "tr.",
+   "相信，认为"
+  ],
+  [
+   "en todo caso",
+   "loc. adv.",
+   "不管怎样"
+  ],
+  [
+   "perderse",
+   "prnl.",
+   "迷路"
+  ],
+  [
+   "descuidar",
+   "intr.",
+   "放心"
+  ],
+  [
+   "secretario, ria",
+   "m./f.",
+   "秘书"
+  ],
+  [
+   "cliente",
+   "m./f.",
+   "顾客"
+  ],
+  [
+   "señorita",
+   "f.",
+   "小姐"
+  ],
+  [
+   "delegaci￳n",
+   "f.",
+   "代表团"
+  ],
+  [
+   "entrevista",
+   "f.",
+   "会见"
+  ],
+  [
+   "gerente",
+   "m./f.",
+   "经理"
+  ],
+  [
+   "oficina",
+   "f.",
+   "办公室"
+  ],
+  [
+   "ascensor",
+   "m.",
+   "电梯"
+  ],
+  [
+   "a la derecha",
+   "loc. adv.",
+   "在右边，向右边"
+  ],
+  [
+   "avanzar",
+   "intr.",
+   "前进"
+  ],
+  [
+   "metro",
+   "m.",
+   "米，公尺"
+  ],
+  [
+   "pasillo",
+   "m.",
+   "走廊"
+  ],
+  [
+   "sentir",
+   "tr./intr.",
+   "感到；抱歉"
+  ],
+  [
+   "apagar",
+   "tr.",
+   "熄灭，关闭"
+  ],
+  [
+   "despacho",
+   "m.",
+   "办公室"
+  ],
+  [
+   "duda",
+   "f.",
+   "疑问"
+  ],
+  [
+   "seguir",
+   "intr.",
+   "继续，接着"
+  ],
+  [
+   "taxi",
+   "m.",
+   "出租车"
+  ],
+  [
+   "taxista",
+   "m./f.",
+   "出租司机"
+  ],
+  [
+   "utilizar",
+   "tr.",
+   "使用"
+  ]
+ ],
+ "gramatica": [
+  {
+   "t": "指示形容词与指示代词（三距离层级）",
+   "body": "este/ese/aquel（近/中/远）指说话人/听话人/双方远处的事物。代词另加中性 esto/eso/aquello。性数配合与名词一致。"
+  },
+  {
+   "t": "宾格与与格代词",
+   "body": "宾格 me/te/lo/la/nos/os/los/las 代直接宾语；与格 me/te/le/nos/os/les 代间接宾语。双代词连用：与格在前、宾格在后（Te la doy. 我把它给你。）；第三人称 le+lo→se lo。"
+  },
+  {
+   "t": "不规则动词 tener/querer/poder/decir/venir/hacer",
+   "body": "tengo/quiero/puedo/digo/vengo/hago（第一人称特殊）；tienes/quieres/puedes/dices/vienes/haces（e→ie 或特殊）。变位表见下方。"
+  },
+  {
+   "t": "方位前置词",
+   "body": "en（在…里）、a（到…）、de（…的）、por（通过/为了）、para（为了/给）。方位组：cerca de（靠近）、lejos de（远离）、delante de（在…前面）、detrás de（在…后面）。"
+  }
+ ],
+ "fonetica": [
+  {
+   "t": "r 单颤音与 rr 多颤音",
+   "body": "r 单击舌尖一次（pero、rojo）；rr 颤动多次（perro、rojo）。词首 r、词中 rr、词尾 r 发音规则区分。"
+  }
+ ],
+ "ejercicios": [
+  {
+   "type": "blank",
+   "title": "练习一 · 指路填空",
+   "dialog": [
+    [
+     "—",
+     "Mira hacia la ______. ¿Ves una parada de autobús?",
+     "izquierda"
+    ],
+    [
+     "—",
+     "Allí, toma la línea 674.",
+     ""
+    ],
+    [
+     "—",
+     "Apéate en la parada ______.",
+     "Tres Pinos"
+    ],
+    [
+     "—",
+     "Entra en la estación del metro y coge la línea 12 hasta ______.",
+     "La Biblioteca Nacional"
+    ],
+    [
+     "—",
+     "Yo vivo en el 1402, a la ______ del edificio 11.",
+     "izquierda"
+    ]
+   ]
+  },
+  {
+   "type": "fill",
+   "title": "练习二 · 补全动词变位",
+   "items": [
+    [
+     "tengo / ______ / tiene / tenemos / tenéis / tienen",
+     "tienes"
+    ],
+    [
+     "quiero / ______ / quiere / queremos / queréis / quieren",
+     "quieres"
+    ],
+    [
+     "puedo / ______ / puede / podemos / podéis / pueden",
+     "puedes"
+    ],
+    [
+     "digo / ______ / dice / decimos / decís / dicen",
+     "dices"
+    ],
+    [
+     "vengo / ______ / viene / venimos / venís / vienen",
+     "vienes"
+    ]
+   ]
+  },
+  {
+   "type": "oral",
+   "title": "练习三 · 口头问答（参考答案）",
+   "qa": [
+    [
+     "□ ¿Dónde está la parada de autobús?",
+     "■ Mira hacia la izquierda."
+    ],
+    [
+     "□ ¿En qué línea va Bella?",
+     "■ En la línea 674."
+    ],
+    [
+     "□ ¿En qué piso está la oficina del gerente?",
+     "■ En el piso 24."
+    ]
+   ]
+  }
+ ],
+ "conj": [
+  {
+   "title": "tener（有，特殊）",
+   "rows": [
+    [
+     "yo",
+     "tengo",
+     "Tengo un libro."
+    ],
+    [
+     "t￺",
+     "tienes",
+     "﾿Tienes pluma?"
+    ],
+    [
+     "él/ella/usted",
+     "tiene",
+     "Tiene tres clases."
+    ],
+    [
+     "nosotros(as)",
+     "tenemos",
+     "Tenemos muchas preguntas."
+    ],
+    [
+     "vosotros(as)",
+     "tené￩is",
+     "Tené￩is clase hoy."
+    ],
+    [
+     "ellos/ustedes",
+     "tienen",
+     "Tienen buena casa."
+    ]
+   ]
+  },
+  {
+   "title": "querer（想要，特殊）",
+   "rows": [
+    [
+     "yo",
+     "quiero",
+     "Quiero comer."
+    ],
+    [
+     "t￺",
+     "quieres",
+     "¿Quieres venir?"
+    ],
+    [
+     "él/ella/usted",
+     "quiere",
+     "Quiere ir al cine."
+    ],
+    [
+     "nosotros(as)",
+     "queremos",
+     "Queremos estudiar."
+    ],
+    [
+     "vosotros(as)",
+     "queré￩is",
+     "Queré￩is descansar."
+    ],
+    [
+     "ellos/ustedes",
+     "quieren",
+     "Quieren comprar."
+    ]
+   ]
+  },
+  {
+   "title": "poder（能够，o→ue）",
+   "rows": [
+    [
+     "yo",
+     "puedo",
+     "Puedo ayudarte."
+    ],
+    [
+     "t￺",
+     "puedes",
+     "﾿Puedes venir?"
+    ],
+    [
+     "él/ella/usted",
+     "puede",
+     "Puede hacerlo."
+    ],
+    [
+     "nosotros(as)",
+     "podemos",
+     "Podemos estudiar."
+    ],
+    [
+     "vosotros(as)",
+     "podé￩is",
+     "Podé￩is trabajar."
+    ],
+    [
+     "ellos/ustedes",
+     "pueden",
+     "Pueden comprar."
+    ]
+   ]
+  },
+  {
+   "title": "decir（说，e→i）",
+   "rows": [
+    [
+     "yo",
+     "digo",
+     "Te digo la verdad."
+    ],
+    [
+     "t￺",
+     "dices",
+     "﾿Qué dices?"
+    ],
+    [
+     "él/ella/usted",
+     "dice",
+     "Mi madre dice que llegaremos tarde."
+    ],
+    [
+     "nosotros(as)",
+     "decimos",
+     "Decimos lo que pensamos."
+    ],
+    [
+     "vosotros(as)",
+     "decí￭s",
+     "Decí￭s que queréis ir al cine?"
+    ],
+    [
+     "ellos/ustedes",
+     "dicen",
+     "Dicen que va a nevar."
+    ]
+   ]
+  },
+  {
+   "title": "venir（来，e→ie）",
+   "rows": [
+    [
+     "yo",
+     "vengo",
+     "Vengo a tu casa."
+    ],
+    [
+     "t￺",
+     "vienes",
+     "Vienes muy temprano."
+    ],
+    [
+     "él/ella/usted",
+     "viene",
+     "El profesor viene."
+    ],
+    [
+     "nosotros(as)",
+     "venimos",
+     "Venimos del supermercado."
+    ],
+    [
+     "vosotros(as)",
+     "vení￭s",
+     "Veníís a la fiesta?"
+    ],
+    [
+     "ellos/ustedes",
+     "vienen",
+     "Muchos turistas vienen."
+    ]
+   ]
+  },
+  {
+   "title": "hacer（做，特殊）",
+   "rows": [
+    [
+     "yo",
+     "hago",
+     "Hago la cena."
+    ],
+    [
+     "t￺",
+     "haces",
+     "Haces los deberes."
+    ],
+    [
+     "él/ella/usted",
+     "hace",
+     "Hace mucho calor."
+    ],
+    [
+     "nosotros(as)",
+     "hacemos",
+     "Hacemos un viaje."
+    ],
+    [
+     "vosotros(as)",
+     "hacé￩is",
+     "Hacééis la compra."
+    ],
+    [
+     "ellos/ustedes",
+     "hacen",
+     "Hacen mucho ruido."
+    ]
+   ]
+  }
+ ]
+}
