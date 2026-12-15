@@ -184,7 +184,55 @@ U3 = {
     ["□ ¿Cuántas clases tienes por la mañana?", "■ Tengo cuatro clases por la mañana y también cuatro por la tarde."]]}]
 }
 
-COURSES = [U1, U2, U3]
+
+# ============ UNIDAD 4 ============
+U4 = {
+ "n": 4, "unit": "UNIDAD 4 · 第四课", "title": "日常作息 · ¿Por qué no me hablas más de tu vida?",
+ "funciones": ["谈论日常活动", "评论"],
+ "textos": [
+  {"no": "4-1", "title": "¿Por qué no me hablas más de tu vida?", "actors": ["Yolanda", "José"], "lines": [
+    ["Yolanda", "Hola, José. ¡Tú también en España! ¡Qué casualidad!", "你好，何塞。你也在西班牙！真巧！"],
+    ["José", "¡Qué alegría de volver a verte! ¿Qué haces por aquí?", "真高兴再见到你！你在那边做什么？"],
+    ["Yolanda", "Vengo a un curso de verano. España organiza estos cursos todos los años. ¿Y tú? ¿Llevas mucho tiempo aquí?", "我来参加暑期课程。西班牙每年都办这些课程。你呢？你在那儿很久了吗？"],
+    ["José", "Sí, llevo año y medio en una universidad del país. Estoy en un curso de doctorado.", "是的，我在这个国家的一所大学待了一年半。我正在读博士课程。"],
+    ["Yolanda", "¡Doctorado! ¡Y yo sin saberlo! ¿Por qué no me hablas más de tu vida?", "读博士！我还不知道呢！你怎么不跟我说说你的生活？"],
+    ["José", "En realidad no hay mucho que decir. Todos los días hago lo mismo: me levanto a las siete en punto, me baño, me cepillo los dientes, me peino y luego voy al comedor de estudiantes a tomar el desayuno. Como las clases no comienzan hasta las nueve, todavía tengo tiempo para leer. Repaso las lecciones estudiadas y me preparo para las nuevas. A las ocho y media salgo de la residencia y voy a la facultad en metro.", "其实没什么好说的。我每天都一样：七点整起床，洗澡，刷牙，梳头，然后去学生食堂吃早饭。课要到九点才开始，所以我还有时间看书。复习学过的功课，准备新的。八点半离开宿舍，坐地铁去系里。"],
+    ["Yolanda", "¡Vaya horario más apretado! ¡Y eso, antes de comenzar la jornada real!", "这作息真紧凑！而且这还是正式一天开始之前！"],
+    ["José", "Pues ya ves. Al mediodía, almuerzo en un comedor del campus. Después me quedo en la biblioteca casi toda la tarde para estudiar.", "嗯，是啊。中午我在校园食堂吃午饭。之后我几乎整个下午都泡在图书馆学习。"]]},
+  {"no": "4-2", "title": "Tenemos un horario muy apretado", "actors": [], "mono": "Los estudiantes universitarios tenemos un horario muy apretado. Nos levantamos muy temprano. Después de bañarnos, si todavía nos queda tiempo, leemos algo antes del desayuno. Al comenzar las clases, ya apenas tenemos tiempo para respirar. Por eso, después del almuerzo, tenemos que descansar una hora. Por la tarde, muchos de nosotros siempre hacemos algo de deporte. Por la noche, hacemos los trabajos de casa. Nos acostamos a las once. ¿Estamos contentos con nuestra vida estudiantil? Aunque terminamos la jornada muy cansados, yo digo que sí.", "monoZh": "大学生们的作息非常紧凑。我们起得很早。洗完澡如果还有时间，早饭前读点东西。课一开始，我们几乎连喘气的工夫都没有。所以午饭之后必须休息一小时。下午，我们中许多人总要做点运动。晚上，写作业。十一点上床。我们对自己的学生生活满意吗？虽然一天下来累得够呛，但我说是的。"}],
+ "vocab": [["por qué","adv.","为什么"],["hablar","intr.","谈论"],["más","adv.","更多地"],["vida","f.","生活"],["España","","西班牙"],["casualidad","f.","偶然性"],["alegría","f.","欢乐，欣喜"],["volver a + inf.","","再一次，重新"],["ver","tr.","看见"],["qué","pron.","什么"],["hacer","tr.","做，干"],["aquí","adv.","这里"],["venir","intr.","来"],["curso","m.","学年；教程"],["verano","m.","夏天"],["organizar","tr.","组织"],["estos, tas","adj.","这些"],["llevar + 时间 + 地点","","在……地方呆……时间"],["medio","adj.","半"],["doctorado","m.","博士学位"],["sin","prep.","没有"],["saber","tr.","知道"],["decir","tr.","说"],["lo mismo","","同样的事情"],["en punto","loc. adv.","整点"],["comedor","m.","饭厅，食堂"],["comenzar","tr./intr.","开始"],["leer","tr./intr.","读，看"],["repasar","tr.","复习"],["lecci￳n","f.","功课"],["estudiado, da","p. p.","学过的"],["prepararse","prnl.","准备"],["nuevo, va","adj.","新"],["salir","intr.","离开"],["residencia","f.","公寓"],["facultad","f.","（院）系"],["metro","m.","地铁"],["horario","m.","作息时间"],["apretado, da","adj.","紧凑的"],["antes de","loc. adv.","在……之前"],["jornada","f.","工作日"],["real","adj.","真正的"],["al mediodía","loc. adv.","中午"],["almorzar","intr.","吃午饭"],["campus","m.","大学校园"],["quedarse","prnl.","呆，留在"],["biblioteca","f.","图书馆"],["casi","adv.","几乎"],["quedar","intr.","剩下，还有"],["algo","pron.","一点，一些"],["apenas","adv.","几乎没有"],["respirar","tr./intr.","呼吸"],["tener que + inf.","","必须"],["descansar","intr.","休息"],["por la tarde","loc. adv.","下午"],["deporte","m.","运动"],["por la noche","loc. adv.","晚上"],["acostarse","prnl.","上床睡觉"],["aunque","conj.","虽然"],["terminar","tr.","结束"],["cansado, da","adj.","累的"]],
+ "gramatica": [
+  {"t": "不定冠词 un / una", "body": "只有阳性 un、阴性 una 两个单数形式，用在名词前保持性一致，标出「未知/非指定」概念：un profesor、una escuela。注意：表示职业的名词不加不定冠词（西语与英语不同）：Yo soy profesor. Tú eres estudiante."},
+  {"t": "指示形容词与指示代词", "body": "三组：este/esta（近指，说话人身边）、ese/esa（近指听话人）、aquel/aquella（远指，双方远处），单复数各四形式；代词另有中性形式 esto/eso/aquello（指抽象事物）。este 指说话人近处、aquel 指远处；指人时西语少用 ese 系列（有轻蔑感），常用定冠词替代。"},
+  {"t": "代词式动词（自复代词 me/te/se/nos/os/se）", "body": "主语既是施事又是受事时用代词式动词：自复代词置于变位动词之前分写（Yo me levanto. Ella se peina.）。与情态动词连用时原形+代词可前可分写或后合写（Me quiero acostar / Quiero acostarme）。"},
+  {"t": "七个不规则动词现在时变位", "body": "ACOSTARSE（o→ue）：me acuesto…；COMENZAR（z→c、o→ue）：comienzo…；DECIR（e→i）：digo…；HACER（yo 特殊）：hago…；SALIR（yo 特殊）：salgo…；VENIR（e→ie）：vengo…；VOLVER（o→ue）：vuelvo…。变位表见下方。"},
+  {"t": "感叹句 (I)", "body": "前后必须用倒感叹号 ¡ 和正感叹号 ！。结构：¡Qué + 形容词/副词（¡Qué día tan bonito! 多好的天气啊！）、¡Cuánto(s) + 名词（¡Cuánta gente hay! 街上人真多啊！）；独立感叹词：¡ay! 哎呀、¡oh! 哦、¡caramba! 好家伙、¡olé! 好哇。"}],
+ "fonetica": [
+  {"t": "辅音 g / rr / y", "body": "g 在 a/o/u 前发 [g]（gato），在 e/i 前发 [x]（gente、jefe）；rr 舌尖颤动多次（perro、rojo）；y 发 [ʝ]（yo、ya）。注意 güe/güi 中 ü 保留（guerra、pingüino）。"},
+  {"t": "二重元音 ua / uo / ei / oi / ui", "body": "ua（cuatro、cualquiera）、uo（cuota）、ei（rey、ley）、oi（oigo、hoy）、ui（muy、buitre）。二重元音算一个音节，划分时不可拆开。"},
+  {"t": "二重元音中的重音与音节", "body": "弱+强二重元音重读落在强元音（estudiante、tiempo）；弱+弱重读一般落在第二个弱元音（ruido、diurno）；两个强元音相邻或弱元音带重音符号时不构成二重元音，分属两个音节（días=dí-as、país=pa-ís）。"}
+ ],
+ "ejercicios": [
+  {"type": "syllable", "title": "练习一 · 标注重读音节并划分音节", "items": [["estudiante","es-tu-dian-te"],["casualidad","ca-sua-li-dad"],["alegría","a-le-gría"],["limpiarse","lim-piar-se"],["estudiantil","es-tu-dian-til"],["diente","dien-te"],["lección","lec-ción"],["todavía","to-da-vía"],["apretado","a-pre-ta-do"],["biblioteca","bi-blio-te-ca"]]},
+  {"type": "blank", "title": "练习二 · 冠词填空（定冠词/不定冠词）", "dialog": [
+    ["—", "Tengo ______ amigo cubano. Estudia chino en ______ instituto de Beijing.", "un|un"],
+    ["—", "Tiene cuatro clases por ______ mañana y dos por ______ tarde.", "la|la"],
+    ["—", "Susana es médica. Está muy ocupada todos ______ días.", "los"],
+    ["—", "Se levanta antes de ______ seis y se acuesta a ______ once.", "las|las"],
+    ["—", "Este es ______ horario muy apretado.", "un"]]},
+  {"type": "oral", "title": "练习三 · 口头问答（参考答案）", "qa": [
+    ["□ ¿Cuántos sois en tu familia?", "■ Somos cinco."],
+    ["□ ¿Adónde va el hermano de Fernando?", "■ Va al colegio."],
+    ["□ ¿Cuántos años tiene Enrique?", "■ Tiene veinte años cumplidos."],
+    ["□ ¿Qué vamos a pedir?", "■ Vamos a pedir una ensalada de verduras."],
+    ["□ ¿De dónde vienen Carmen y Susana?", "■ Vienen de México."]]}
+ ]
+}
+
+COURSES = [U1, U2, U3, U4]
+import json as _json, os as _os
+_u5 = _json.load(open(_os.path.join(_os.path.dirname(__file__), "units", "u5.json"), encoding="utf-8"))
+COURSES.append(_u5)
 
 # ============ 纸本教材风模板 ============
 PAGE_CSS = """
@@ -357,8 +405,8 @@ function norm(t){ return String(t).toLowerCase().replace(/[\s\-\u2013]/g, "").re
 var hE = "";
 D.ejercicios.forEach(function(ex, i){
   hE += '<div class="card"><h3>' + ex.title + "</h3>";
-  if(ex.type === "plural" || ex.type === "syllable" || ex.type === "fill"){
-    var label = ex.type === "plural" ? "复数形式" : (ex.type === "syllable" ? "音节划分（用 - 分隔）" : "完整拼写");
+  if(ex.type === "plural" || ex.type === "syllable" || ex.type === "fill" || ex.type === "hourfill"){
+    var label = ex.type === "plural" ? "复数形式" : (ex.type === "syllable" ? "音节划分（用 - 分隔）" : (ex.type === "hourfill" ? "西语钟点表达" : "完整拼写"));
     ex.items.forEach(function(it, j){
       hE += '<div class="exitem"><div class="stem">→ <b>' + it[0] + "</b></div>"
         + '<input class="q" id="ei-' + i + "-" + j + '" placeholder="输入' + label + '，回车判定">'
@@ -386,7 +434,7 @@ D.ejercicios.forEach(function(ex, i){
 });
 pE.innerHTML = hE;
 D.ejercicios.forEach(function(ex, i){
-  if(ex.type === "plural" || ex.type === "syllable" || ex.type === "fill"){
+  if(ex.type === "plural" || ex.type === "syllable" || ex.type === "fill" || ex.type === "hourfill"){
     ex.items.forEach(function(it, j){
       var inp = document.getElementById("ei-" + i + "-" + j);
       var fb = document.getElementById("ef-" + i + "-" + j);
@@ -412,6 +460,26 @@ pE.querySelectorAll(".qb").forEach(function(q){
 })();
 """
 
+
+def normalize_bad_chars(obj):
+    """修复数据链路中损坏的西语字符（é/í/ú/¡/¿ 等被替换为全角区乱码）"""
+    import json as _json
+    T = {
+        "\uffe1": "\u00e9",  # ￡ -> ￩
+        "\uff01": "\u00a1",  # ￁ -> ¡
+        "\uff1f": "\u00a1",  # ￟ -> ﾡ
+        "\uff95": "\u00bf",  # ﾕ -> ¿
+        "\uffe9": "\u00e9",  # ￩ -> ￩
+        "\uff7a": "\u00fa",  # ￺ -> ￺
+        "\ufffa": "\u00fa",  # ￺ -> ￺
+        "\uff69": "\u00e9",  # ￩旧 -> ￩
+        "\ufffd": "",
+    }
+    raw = _json.dumps(obj, ensure_ascii=False)
+    for bad, good in T.items():
+        raw = raw.replace(bad, good)
+    return _json.loads(raw)
+
 def build_course(u):
     conj = []
     if u["n"] == 1:
@@ -421,15 +489,18 @@ def build_course(u):
         {"title": "规则动词 -ar（hablar）现在时变位", "rows": [["yo", "hablo", "hablo español"], ["tú", "hablas", "¿Hablas chino?"], ["él/ella/usted", "habla", "Ella habla español."], ["nosotros(as)", "hablamos", "Hablamos mucho."], ["vosotros(as)", "habláis", "¿Habláis alemán?"], ["ellos/ustedes", "hablan", "Hablan chino."]], "note": "cantar / estudiar / enseñar / trabajar 同理替换词尾。"},
         {"title": "ESTAR 现在时变位（完全不规则）", "rows": [["yo", "estoy", "Estoy en la clase."], ["tú", "estás", "¿Dónde estás?"], ["él/ella/usted", "está", "¿Cómo estás?"], ["nosotros(as)", "estamos", "Estamos en China."], ["vosotros(as)", "estáis", "Estáis ocupados."], ["ellos/ustedes", "están", "¿De dónde son ustedes?→están"]], "note": "所有人称带重音符号。"},
         {"title": "TENER 现在时变位（e→ie 交替）", "rows": [["yo", "tengo", "Tengo un libro."], ["tú", "tienes", "¿Tienes pluma?"], ["él/ella/usted", "tiene", "Tiene tres clases."], ["nosotros(as)", "tenemos", "Tenemos muchas clases."], ["vosotros(as)", "tenéis", "¿Tenéis clase hoy?"], ["ellos/ustedes", "tienen", "Tienen buena casa."]], "note": "tú/él/ellos 词根 e→ie；yo 有特殊 g。"}]
+    elif u["n"] == 4:
+        conj = [{"title": "ACOSTARSE（上床睡觉，o→ue）", "rows": [["yo", "me acuesto", "Me acuesto a las once."], ["t￺", "te acuestas", "ﾕA qué hora te acuestas?"], ["￩l/ella/usted", "se acuesta", "El bebé se acuesta temprano."], ["nosotros(as)", "nos acostamos", "Nos acostamos después."], ["vosotros(as)", "os acostéis", "ﾕOs acostéis tarde?"], ["ellos/ustedes", "se acuestan", "Se acuestan al atardecer."]]}, {"title": "COMENZAR（开始，z→c、o→ue）", "rows": [["yo", "comienzo", "Comienzo a estudiar espaéa."], ["t￺", "comienzas", "Comienzas a trabajar."], ["￩l/ella/usted", "comienza", "La pelécula comienza."], ["nosotros(as)", "comenzamos", "Comenzamos la excursién."], ["vosotros(as)", "comenzéis", "Comenzéis el curso."], ["ellos/ustedes", "comienzan", "Las clases comienzan."]]}, {"title": "DECIR（说，e→i）", "rows": [["yo", "digo", "Te digo la verdad."], ["t￺", "dices", "ﾕQué dices?"], ["￩l/ella/usted", "dice", "Mi madre dice que llegaremos tarde."], ["nosotros(as)", "decimos", "Decimos lo que pensamos."], ["vosotros(as)", "decís", "ﾕDecís que querés ir al cine?"], ["ellos/ustedes", "dicen", "Dicen que va a nevar."]]}, {"title": "HACER（做，yo 特殊）", "rows": [["yo", "hago", "Hago la cena."], ["t￺", "haces", "Haces los deberes."], ["￩l/ella/usted", "hace", "Hace mucho calor."], ["nosotros(as)", "hacemos", "Hacemos un viaje."], ["vosotros(as)", "hacés", "ﾕHacés la compra?"], ["ellos/ustedes", "hacen", "Hacen mucho ruido."]]}, {"title": "SALIR（出去，yo 特殊）", "rows": [["yo", "salgo", "Salgo de la oficina."], ["t￺", "sales", "Sales con tus amigos."], ["￩l/ella/usted", "sale", "Sal conmigo."], ["nosotros(as)", "salimos", "Salimos a caminar."], ["vosotros(as)", "salís", "ﾕSalís de fiesta?"], ["ellos/ustedes", "salen", "Los museos salen gratis."]]}, {"title": "VENIR（来，e→ie）", "rows": [["yo", "vengo", "Vengo a tu casa."], ["t￺", "vienes", "Vienes muy temprano."], ["￩l/ella/usted", "viene", "El profesor viene."], ["nosotros(as)", "venimos", "Venimos del supermercado."], ["vosotros(as)", "venís", "ﾕVenís a la fiesta?"], ["ellos/ustedes", "vienen", "Muchos turistas vienen."]]}, {"title": "VOLVER（返回，o→ue）", "rows": [["yo", "vuelvo", "Vuelvo a casa."], ["t￺", "vuelves", "Vuelves del viaje."], ["￩l/ella/usted", "vuelve", "Mi padre vuelve de Madrid."], ["nosotros(as)", "volvemos", "Volvemos al restaurante."], ["vosotros(as)", "volvéis", "ﾕVolvéis a vuestra ciudad?"], ["ellos/ustedes", "vuelven", "Los pajaros vuelven al norte."]]}]
     else:
         conj = [{"title": "IR 现在时变位（完全不规则）", "rows": [["yo", "voy", "Voy al instituto."], ["tú", "vas", "¿Adónde vas?"], ["él/ella/usted", "va", "Él va al colegio."], ["nosotros(as)", "vamos", "Vamos al hospital."], ["vosotros(as)", "vais", "¿Vais a la universidad?"], ["ellos/ustedes", "van", "Van a la escuela."]], "note": "a + el 缩合为 al。"},
         {"title": "非重读物主形容词速查", "rows": [["我的", "mi / mis", "mis padres"], ["你的", "tu / tus", "tu novio"], ["他/她/您的", "su / sus", "sus amigos"], ["我们的", "nuestro/a/s/as", "nuestra habitación"], ["你们的", "vuestro/a/s/as", "vuestro dormitorio"], ["他们的/诸位的", "su / sus", "sus hermanos"]], "note": "nuestro/vuestro 随名词变性数，其余只变数。"}]
 
     data = dict(u)
     data["conj"] = conj
+    data = normalize_bad_chars(data)
     html = PAGE_TMPL.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     html = html.replace("__BUILD__", BUILD)
-    html = html.replace("__LOCAL__", "第一册 · 1-3 / 16 课")
+    html = html.replace("__LOCAL__", "第一册 · 1-5 / 16 课")
     html = html.replace("__U__", u["unit"]).replace("__T__", u["title"])
     fp = f"{R}/xiandai-{u['n']}.html"
     open(fp, "w", encoding="utf-8").write(html)
@@ -522,7 +593,7 @@ idx = """<!DOCTYPE html>
     <span class="bookmark">现代西班牙语</span>
     <h1>辅助学习课程 <em>第一册</em></h1>
   </div>
-  <p class="subline">按现西教材五板块（交际 → 课文 → 词汇 → 语法语音 → 练习）交互化 · 已完成 <b>3 / 16 课</b>，逐课扩展中 · 学习标记自动云同步</p>
+  <p class="subline">按现西教材五板块（交际 → 课文 → 词汇 → 语法语音 → 练习）交互化 · 已完成 <b>5 / 16 课</b>，逐课扩展中 · 学习标记自动云同步</p>
 __CARDS__
   <p class="note">配套资源：《学生用书1》PDF · 官方课后答案 · 课文 MP3 · 视频课 164 课时（A1 阶段对应第一册）</p>
 </div>
