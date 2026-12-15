@@ -149,6 +149,7 @@ input.q:focus{border-color:var(--accent)}
     <button class="tab" data-p="verbs"><span id="t3">🔤 动词变位</span></button>
     <button class="tab" data-p="sent">✍️ 句子训练</button>\n    <button class="tab" data-p="srs"><span id="t5">🔁 遗忘曲线</span><span id="srsBadge" style="display:none;margin-left:4px;font-size:11px;color:var(--warn)"></span></button>
     <button class="tab" data-p="quiz"><span id="t4">📝 综合小测</span></button>
+    <button class="tab" data-p="practice"><span id="t6">📊 练习</span></button>
   </div>
 
   <div class="panel on" id="p-gram">
@@ -218,6 +219,23 @@ input.q:focus{border-color:var(--accent)}
       <button class="btn" id="qStart">开始小测 →</button>
     </div>
     <div id="qBody" style="display:none"></div>
+  </div>
+
+  <div class="panel" id="p-practice">
+    <div class="card">
+      <h3>📊 练习中心 · 大练习 / 小练习</h3>
+      <div class="hint" style="margin-bottom:10px">大练习 20 题综合测验 · 小练习 10 题速练 · 覆盖全部变位与语法 · 即时判分 + 答案解析</div>
+      <div class="chips" style="margin-bottom:12px">
+        <span class="chip on" data-m="big" id="practiceBig">📝 大练习（20 题）</span>
+        <span class="chip" data-m="small" id="practiceSmall">⚡ 小练习（10 题）</span>
+      </div>
+      <button class="btn" id="practiceStart">开始练习 →</button>
+    </div>
+    <div id="practiceArea"></div>
+    <div class="card" id="practiceHist" style="display:none">
+      <h3>📈 历史记录</h3>
+      <div id="histTable"></div>
+    </div>
   </div>
 
   <p class="note">🤖 Agent 合体版：Agent 模块 × A2 手册词汇 × 动词变位库 · 讲解透彻 · 遗忘曲线复习 · 数据自动云同步<br>All data stored locally & in your own private GitHub repo · No tracking</p>
@@ -309,6 +327,7 @@ document.querySelectorAll(".tab").forEach(function(t){
     if(t.dataset.p==="vocab") showWord();
     if(t.dataset.p==="verbs") renderVerbs(document.getElementById("verbSearch").value);
     if(t.dataset.p==="srs") renderSrs();
+    if(t.dataset.p==="practice") phRenderHist();
   };
 });
 
@@ -546,6 +565,81 @@ updSrsBadge();
   }
   draw();
 };
+
+/* ===== 练习中心（大/小练习 + 历史记录）===== */
+var PRACTICE_DATA = {"big":[{"q":"Yo ______ Paco. （ser 现在时）","opts":["soy","eres","es","somos"],"a":0,"e":"ser 第一人称单数 soy"},{"q":"tú ______ estudiante. （ser）","opts":["soy","eres","es","sois"],"a":1,"e":"ser 第二人称单数 eres"},{"q":"Nosotros ______ amigos. （ser）","opts":["es","somos","son","sois"],"a":1,"e":"ser 第一人称复数 somos"},{"q":"él/ella ______ profesor. （ser）","opts":["soy","eres","es","somos"],"a":2,"e":"ser 第三人称单数 es"},{"q":"¿Cómo ______ tú? （estar）","opts":["estoy","estás","est￡","estamos"],"a":1,"e":"estar 第二人称 est￡s"},{"q":"Yo ______ en la clase. （estar）","opts":["estoy","est￡s","está","est￡n"],"a":0,"e":"estar 第一人称 estoy"},{"q":"hablar → tú ______ （-ar 规则）","opts":["hablas","hablas","hablo","habla"],"a":0,"e":"-ar 第二人称 -as"},{"q":"comer → nosotros ______ （-er 规则）","opts":["comemos","comen","come","comes"],"a":0,"e":"-er 第一人称复数 -emos"},{"q":"vivir → vosotros ______ （-ir 规则）","opts":["vivís","vivimos","viven","vive"],"a":0,"e":"-ir 第二人称复数 -ís"},{"q":"Yo ______ tengo. （tener）","opts":["tengo","tienes","tiene","tenemos"],"a":0,"e":"tener yo 有特殊 g"},{"q":"tú ______ un libro. （tener）","opts":["tengo","tienes","tiene","tenemos"],"a":1,"e":"tener tú e→ie"},{"q":"￩l ______ tres clases. （tener）","opts":["tengo","tienes","tiene","tenemos"],"a":2,"e":"tener él e→ie"},{"q":"Yo ______ al instituto. （ir）","opts":["voy","vas","va","vamos"],"a":0,"e":"ir yo 特殊 voy"},{"q":"tú ______ a la fiesta. （ir）","opts":["voy","vas","va","vamos"],"a":1,"e":"ir tú vas"},{"q":"Yo ______ un amigo. （tener que）","opts":["tengo que","voy a","puedo","quiero"],"a":0,"e":"tener que + 原形表义务"},{"q":"Voy ______ comprar algo. （ir a）","opts":["a","de","en","con"],"a":0,"e":"ir a + 原形表将来"},{"q":"¿Te ______ sus novelas? （gustar）","opts":["gustan","gustas","gusto","gustan"],"a":0,"e":"gustar 复数受事 gustan"},{"q":"Me ______ su estilo. （encantar）","opts":["encanta","encantas","encanto","encantan"],"a":0,"e":"encantar 单数受事 encanta"},{"q":"Yo ______ la botella. （coger, g→j）","opts":["cojo","coges","coge","cogemos"],"a":0,"e":"coger yo g→j 正字法 cojo"},{"q":"Yo ______ los dientes. （cepillarse）","opts":["me cepillo","te cepillas","se cepilla","nos cepillamos"],"a":0,"e":"代词式动词 me + 原形"}],"small":[{"q":"ser → soy / ______ / es / somos / sois / son","opts":["eres","est￡s","haces","vives"],"a":0,"e":"ser 第二人称 eres"},{"q":"estar → estoy / ______ / está / estamos / estáis / est￡n","opts":["estás","eres","soy","vivo"],"a":0,"e":"estar 第二人称 estás"},{"q":"tener → tengo / ______ / tiene / tenemos / tenéis / tienen","opts":["tienes","haces","vives","pongo"],"a":0,"e":"tener tú e→ie tienes"},{"q":"ir → ______ / vas / va / vamos / vais / van","opts":["voy","soy","estoy","hago"],"a":0,"e":"ir yo 特殊 voy"},{"q":"poner → pongo / pones / pone / ponemos / ______ / ponen","opts":["ponéis","hacéis","viv￭s","cogéis"],"a":0,"e":"poner vosotros -￩is"},{"q":"decir → ______ / dices / dice / decimos / decís / dicen","opts":["digo","hago","salgo","vuelvo"],"a":0,"e":"decir yo 特殊 digo"},{"q":"hacer → ______ / haces / hace / hacemos / hacéis / hacen","opts":["hago","salgo","vuelvo","digo"],"a":0,"e":"hacer yo 特殊 hago"},{"q":"salir → ______ / sales / sale / salimos / salís / salen","opts":["salgo","hago","vuelvo","digo"],"a":0,"e":"salir yo 特殊 salgo"},{"q":"venir → vengo / ______ / viene / venimos / venís / vienen","opts":["vienes","haces","vives","coges"],"a":0,"e":"venir tú e→ie vienes"},{"q":"volver → vuelvo / ______ / vuelve / volvemos / volvéis / vuelven","opts":["vuelves","haces","vives","coges"],"a":0,"e":"volver tú o→ue vuelves"}]};
+var PH_KEY = "es_practice_hist";
+var phMode = "big", phQi = 0, phOk = 0, phDone = false;
+var phItems = PRACTICE_DATA.big;
+
+function phLoadHist(){
+  try{ return JSON.parse(localStorage.getItem(PH_KEY))||[] }catch(e){ return [] }
+}
+function phSaveHist(arr){
+  localStorage.setItem(PH_KEY, JSON.stringify(arr.slice(-50)));
+  window.__agMiscTouch && window.__agMiscTouch();
+}
+function phRenderHist(){
+  var h = phLoadHist();
+  var el = document.getElementById("practiceHist");
+  var tbl = document.getElementById("histTable");
+  if(!el || !tbl) return;
+  if(!h.length){ el.style.display = "none"; return; }
+  el.style.display = "";
+  var total = h.length, okSum = 0, tSum = 0;
+  h.forEach(function(r){ okSum += r.ok; tSum += r.total; });
+  var rate = tSum ? Math.round(okSum/tSum*100) : 0;
+  var rows = h.slice(-10).reverse().map(function(r){
+    return "<tr><td style='padding:6px 8px;border-bottom:1px solid var(--border);font-size:12.5px'>"+r.d+"</td><td style='padding:6px 8px;border-bottom:1px solid var(--border);font-size:12.5px'>"+(r.mode==="big"?"大练习":"小练习")+"</td><td style='padding:6px 8px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--accent);font-weight:700'>"+r.ok+" / "+r.total+"</td></tr>";
+  }).join("");
+  tbl.innerHTML = "<tr><th style='padding:6px 8px;text-align:left;font-size:11px;color:var(--text3)'>时间</th><th style='padding:6px 8px;text-align:left;font-size:11px;color:var(--text3)'>类型</th><th style='padding:6px 8px;text-align:left;font-size:11px;color:var(--text3)'>得分</th></tr>"+rows
+    +"<tr><td colspan='2' style='padding:8px;font-size:12px;color:var(--text3)'>累计 "+total+" 轮 · 总正确率 "+rate+"%</td><td style='padding:8px;font-size:12px;color:var(--accent);font-weight:700'>"+okSum+" / "+tSum+"</td></tr>";
+}
+function phDraw(){
+  var area = document.getElementById("practiceArea");
+  if(!area) return;
+  if(phQi >= phItems.length){
+    phDone = true;
+    var h = phLoadHist();
+    h.push({ ok: phOk, total: phItems.length, mode: phMode, d: new Date().toLocaleString("zh-CN") });
+    phSaveHist(h);
+    phRenderHist();
+    area.innerHTML = '<div class="card" style="text-align:center;padding:24px"><div style="font-size:36px;font-weight:900;color:var(--accent2)">'+phOk+' / '+phItems.length+'</div><div class="hint" style="margin:6px 0 14px">'+(phMode==="big"?"大练习完成":"小练习完成")+' · 已计入历史</div><button class="btn" id="phAgain">再来一轮</button></div>';
+    document.getElementById("phAgain").onclick = function(){ phQi=0; phOk=0; phDone=false; phDraw(); };
+    return;
+  }
+  var q = phItems[phQi];
+  var pct = Math.round(phQi/phItems.length*100);
+  area.innerHTML = '<div class="card" style="border-color:rgba(16,185,129,.4)"><div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><span class="hint">第 '+(phQi+1)+' / '+phItems.length+' 题 · 已对 '+phOk+'</span><div style="flex:1;height:6px;border-radius:3px;background:var(--card2);overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--accent);transition:width .3s"></div></div></div><div style="font-size:16px;font-weight:700;margin:8px 0 10px">'+q.q+'</div>'+q.opts.map(function(o,i){ return '<div class="opt" data-i="'+i+'">'+o+'</div>'; }).join("")+'<div class="exp" id="phExp-'+phQi+'" style="display:none;margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--card2);border-left:3px solid var(--accent);font-size:12.5px;color:var(--text2);line-height:1.7"></div></div>';
+  area.querySelectorAll(".opt").forEach(function(op){
+    op.onclick = function(){
+      var i = +op.dataset.i;
+      var right = i === q.a;
+      if(right) phOk++;
+      op.classList.add(right?"right":"wrong");
+      area.querySelectorAll(".opt").forEach(function(x){ if(+x.dataset.i === q.a) x.classList.add("right"); });
+      var ex = document.getElementById("phExp-"+phQi);
+      ex.innerHTML = '<b style="color:'+(right?"var(--accent2)":"var(--danger)")+'">'+(right?"✓":"✗")+'</b> '+q.e;
+      ex.style.display = "block";
+      setTimeout(function(){ phQi++; phDraw(); }, 1000);
+    };
+  });
+}
+document.getElementById("practiceStart").onclick = function(){
+  phQi = 0; phOk = 0; phDone = false;
+  phDraw();
+};
+document.querySelectorAll("#p-practice .chip").forEach(function(c){
+  c.onclick = function(){
+    document.querySelectorAll("#p-practice .chip").forEach(function(x){ x.classList.remove("on"); });
+    c.classList.add("on");
+    phMode = c.dataset.m;
+    phItems = phMode === "big" ? PRACTICE_DATA.big : PRACTICE_DATA.small;
+    phQi = 0; phOk = 0; phDone = false;
+    phDraw();
+  };
+});
+phRenderHist();
 
 /* ===== 变位练习（历史沿用 spanish_verb_hist）===== */
 var VH_KEY = "spanish_verb_hist";
