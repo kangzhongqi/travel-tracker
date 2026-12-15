@@ -1,0 +1,750 @@
+{
+ "n": 7,
+ "unit": "UNIDAD 7 · 第七课",
+ "title": "借书与网购 · Libros",
+ "funciones": [
+  "提出借书请求",
+  "描述藏书空间",
+  "评价网购"
+ ],
+ "textos": [
+  {
+   "no": "7-1",
+   "title": "Libros",
+   "actors": [
+    "Alumno",
+    "Profesora"
+   ],
+   "lines": [
+    [
+     "Alumno",
+     "Buenos días, profesora, ¿la molesto?",
+     "早上好，老师，打扰您吗？"
+    ],
+    [
+     "Profesora",
+     "Buenos días. ¿Molestar? ¡En absoluto! Pase. Está usted en su casa.",
+     "早上好。打扰？绝对没有！请进。您是在自己家。"
+    ],
+    [
+     "Alumno",
+     "Gracias. Profesora, pienso hacer un trabajo sobre América Latina y vengo a pedirle prestados algunos libros en espa￱ol.",
+     "谢谢。老师，我要做一个关于拉丁美洲的作业，来请您借给我几本西班牙语书。"
+    ],
+    [
+     "Profesora",
+     "Tengo libros interesantes sobre el tema. Se los voy a prestar con mucho gusto, pero ¿por qué no escribe en este papel los títulos que necesita?",
+     "我有关于这个主题的有趣的书。我很乐意借给您，但您为什么不在这张纸上写下您需要的书名呢？"
+    ],
+    [
+     "Alumno",
+     "Ya tengo la lista.",
+     "我已经列好清单了。"
+    ],
+    [
+     "Profesora",
+     "Ah, viene preparado. Entonces, vamos a mi estudio.",
+     "啊，您有备而来。那我们去我的书房。"
+    ],
+    [
+     "Alumno",
+     "ﾕOh, qué maravilla! ¡Cuántas estanterías y todas llenas de libros! Tiene usted una biblioteca bien surtida.",
+     "哦，太神奇了！多少书架，全都是书！您有一个藏书丰富的图书馆。"
+    ],
+    [
+     "Profesora",
+     "No es para tanto. Siempre compro libros. Lo hago porque tengo el hábito de leer. Leo, sobre todo, obras literarias.",
+     "没那么多啦。我总是买书。我这样做是因为我有阅读的习惯。我读，尤其是文学作品。"
+    ],
+    [
+     "Alumno",
+     "Yo también. Pero ¿cómo compra los libros? ¿Va a la librería?",
+     "我也是。但您怎么买书？去书店吗？"
+    ],
+    [
+     "Profesora",
+     "Algunas veces. Ahora, lo hago por Internet.",
+     "有时候。现在，我网购。"
+    ],
+    [
+     "Alumno",
+     "Es un buen sistema. Así, ya no voy a la librería, y gano tiempo.",
+     "好办法。这样，我不用去书店了，省时间。"
+    ],
+    [
+     "Profesora",
+     "Es verdad. Comprar por Internet tiene esa ventaja. ¿Qué es eso? Perdón, llaman a la puerta. Voy a ver quién es.",
+     "确实。网购有那个优势。咦，有人敲门。我去看看是谁。"
+    ],
+    [
+     "Profesora",
+     "ﾕQué casualidad! Hablamos de Internet y justo me traen los libros que acabo de encargar por este medio. ¿Puede esperarme un rato? Voy a pagar el servicio.",
+     "真巧！我们刚说网购，正好给我送来了我刚下的订单。您能等我一会儿吗？我去结账。"
+    ]
+   ]
+  },
+  {
+   "no": "7-2",
+   "title": "Comprar por Internet",
+   "actors": [],
+   "mono": "Hoy en día, es común hacer compras por Internet. Casi todo el mundo lo hace, en especial, los jóvenes. Sin embargo, algunas personas mayores se resisten a usar este servicio porque temen no hacerlo bien o ser estafadas. En realidad, ahora, más y más gente compra por Internet porque es un servicio que ofrece muchas ventajas y sirve para muchas cosas, sobre todo, para ganar tiempo. ¿Acaso puedes hacer los trabajos de casa y al mismo tiempo ir a comprar a la tienda? ¿Acaso puedes preparar la comida y al mismo tiempo limpiar la casa? Con el Internet no necesitas ir a la tienda ni preparar la comida porque puedes pedir las cosas que quieres a la tienda y también comida a los restaurantes. ¿Quieres comprar una mesa, una silla, una botella de vino, una revista? Todo esto lo puedes adquirir con solo teclear el ordenador. Nosotros, los jóvenes universitarios, solemos comprar muchas cosas por Internet, sobre todo, libros.",
+   "monoZh": "如今，网购很常见。几乎所有人都这样做，尤其是年轻人。然而，一些老人不愿用这个服务，因为怕做不好或被骗。实际上，现在越来越多人网购，因为它提供很多好处，适用很多方面，尤其是省时间。难道你能一边做作业一边去商店买东西吗？难道你能一边做饭一边打扫房子吗？有了网购，你不用去商店也不用做饭，因为你可以向商店订你要的东西，也可以向餐馆订餐。想买桌子、椅子、一瓶酒、杂志吗？这些你只需敲敲电脑就能买到。我们大学生通常网购很多东西，尤其是书。"
+  }
+ ],
+ "vocab": [
+  [
+   "ofrecer",
+   "tr.",
+   "提供"
+  ],
+  [
+   "servir",
+   "tr./intr.",
+   "服务；用于……"
+  ],
+  [
+   "acaso",
+   "adv.",
+   "难道"
+  ],
+  [
+   "al mismo tiempo",
+   "loc. adv.",
+   "同时"
+  ],
+  [
+   "adquirir",
+   "tr.",
+   "获得，购得"
+  ],
+  [
+   "teclear",
+   "tr.",
+   "敲击（键盘）"
+  ],
+  [
+   "ordenador",
+   "m.",
+   "电脑（西班牙）"
+  ],
+  [
+   "computadora",
+   "f.",
+   "电脑（拉美）"
+  ],
+  [
+   "soler",
+   "tr.",
+   "习惯做……"
+  ],
+  [
+   "bibliotecario, ria",
+   "m./f.",
+   "图书管理员"
+  ],
+  [
+   "desventaja",
+   "f.",
+   "劣势"
+  ],
+  [
+   "devolver",
+   "tr.",
+   "归还"
+  ],
+  [
+   "perder",
+   "tr.",
+   "丢失"
+  ],
+  [
+   "molestar",
+   "tr.",
+   "打扰"
+  ],
+  [
+   "en absoluto",
+   "loc. adv.",
+   "绝对不"
+  ],
+  [
+   "pase",
+   "m.",
+   "请进"
+  ],
+  [
+   "prestar",
+   "tr.",
+   "借出"
+  ],
+  [
+   "título",
+   "m.",
+   "书名，标题"
+  ],
+  [
+   "lista",
+   "f.",
+   "清单"
+  ],
+  [
+   "estudio",
+   "m.",
+   "书房"
+  ],
+  [
+   "maravilla",
+   "f.",
+   "奇迹"
+  ],
+  [
+   "estantería",
+   "f.",
+   "书架"
+  ],
+  [
+   "llenar",
+   "tr.",
+   "装满"
+  ],
+  [
+   "biblioteca",
+   "f.",
+   "图书馆"
+  ],
+  [
+   "surtido, da",
+   "adj.",
+   "丰富的"
+  ],
+  [
+   "hábito",
+   "m.",
+   "习惯"
+  ],
+  [
+   "leer",
+   "tr./intr.",
+   "读"
+  ],
+  [
+   "obra",
+   "f.",
+   "作品"
+  ],
+  [
+   "literario, ria",
+   "adj.",
+   "文学的"
+  ],
+  [
+   "librería",
+   "f.",
+   "书店"
+  ],
+  [
+   "sistema",
+   "m.",
+   "系统"
+  ],
+  [
+   "ventaja",
+   "f.",
+   "优势"
+  ],
+  [
+   "pedir",
+   "tr.",
+   "订，要求"
+  ],
+  [
+   "encargar",
+   "tr.",
+   "订购"
+  ],
+  [
+   "servicio",
+   "m.",
+   "服务"
+  ],
+  [
+   "pagar",
+   "tr.",
+   "付款"
+  ],
+  [
+   "especialmente",
+   "adv.",
+   "尤其"
+  ],
+  [
+   "resistirse a",
+   "prnl.",
+   "抵制"
+  ],
+  [
+   "temer",
+   "tr.",
+   "担心"
+  ],
+  [
+   "estafar",
+   "tr.",
+   "诈骗"
+  ],
+  [
+   "gente",
+   "f.",
+   "人，人们"
+  ],
+  [
+   "más y más",
+   "loc. adv.",
+   "越来越"
+  ],
+  [
+   "sobre todo",
+   "loc. adv.",
+   "尤其是"
+  ],
+  [
+   "ganar tiempo",
+   "loc. adv.",
+   "省时间"
+  ]
+ ],
+ "gramatica": [
+  {
+   "t": "与格（间接宾语）代词 le / les",
+   "body": "双宾语动词（dar、decir、llevar、traer、enseñar）中，回答 a quién 的是间接宾语。与格代词表：yo→me、tú→te、él/ella/usted→le、nosotros→nos、vosotros→os、ellos→les。名词作间接宾语前加介词 a。"
+  },
+  {
+   "t": "与格+宾格连用 se 替换规则",
+   "body": "第三人称 le/les + lo/la/los/las 必须合并为 se：Se los voy a prestar.（我要把这些书借给您。）→ le + los → se los。"
+  },
+  {
+   "t": "不规则动词现在时变位",
+   "body": "traer（traigo）、poder（puedo）、ofrecer（ofrezco，o→ue）、pensar（pienso，e→ie）、servir（sirvo，o→ue）、perder（pierdo，e→ie）、devolver（devuelvo，o→ue）、adquirir（adquiero，e→ie）、soler（suelo，o→ue）。变位表见下方。"
+  },
+  {
+   "t": "介词 POR 的核心用法",
+   "body": "表渠道/方式（por Internet 网购）、表媒介（por este medio）、表意愿（lo hago por gusto）。区别于 para（目的/对象）。"
+  },
+  {
+   "t": "动词短语 IR A + 地点 / VENGO A + 原形",
+   "body": "IR A + 地点表去向（Vamos a mi estudio.）；VENGO A + 原形表来做某事（Vengo a pedirle prestados libros. 我来借书。）。"
+  }
+ ],
+ "fonetica": [
+  {
+   "t": "b / v 发音变体",
+   "body": "词首停顿后为塞音 [b]（bueno），词中为擦音 [β]（cava）。"
+  },
+  {
+   "t": "g 发音变体",
+   "body": "词首停顿后为塞音 [g]（gato），词中为擦音 [ɣ]（largo）。"
+  },
+  {
+   "t": "j / x 清软腭擦音 [x]",
+   "body": "j（jefe）、x 在墨西哥土著词中（ México）。"
+  },
+  {
+   "t": "r 多击颤音",
+   "body": "词首、n/l/s 后、词尾位置发多击颤音（perro、rojo）。"
+  }
+ ],
+ "ejercicios": [
+  {
+   "type": "blank",
+   "title": "练习一 · 与格代词填空",
+   "dialog": [
+    [
+     "—",
+     "ﾕLa molesto, profesora?",
+     ""
+    ],
+    [
+     "—",
+     "¡En absoluto! Pase.",
+     ""
+    ],
+    [
+     "—",
+     "Vengo a ______ prestados algunos libros.",
+     "pedirle"
+    ],
+    [
+     "—",
+     "Se los voy a ______ con mucho gusto.",
+     "prestar"
+    ],
+    [
+     "—",
+     "Lo hago por ______.",
+     "gusto"
+    ]
+   ]
+  },
+  {
+   "type": "fill",
+   "title": "练习二 · 补全动词变位",
+   "items": [
+    [
+     "traigo / ______ / trae / traemos / traéis / traen",
+     "traes"
+    ],
+    [
+     "puedo / ______ / puede / podemos / podéis / pueden",
+     "puedes"
+    ],
+    [
+     "ofrezco / ______ / ofrece / ofrecemos / ofrecéis / ofrecen",
+     "ofreces"
+    ],
+    [
+     "pienso / ______ / piensa / pensamos / pensáis / piensan",
+     "piensas"
+    ],
+    [
+     "sirvo / ______ / sirve / servimos / servís / sirven",
+     "sirves"
+    ]
+   ]
+  },
+  {
+   "type": "oral",
+   "title": "练习三 · 口头问答（参考答案）",
+   "qa": [
+    [
+     "□ ¿La molesto, profesora?",
+     "■ ¡En absoluto! Pase."
+    ],
+    [
+     "□ ¿Cómo compra los libros?",
+     "■ Algunas veces por Internet."
+    ],
+    [
+     "□ ¿Qué ventajas tiene comprar por Internet?",
+     "■ Gano tiempo."
+    ]
+   ]
+  }
+ ],
+ "conj": [
+  {
+   "title": "traer（来，拿，特殊）",
+   "rows": [
+    [
+     "yo",
+     "traigo",
+     "Traigo los libros."
+    ],
+    [
+     "t￺",
+     "traes",
+     "﾿Traes agua?"
+    ],
+    [
+     "él/ella/usted",
+     "trae",
+     "Trae la revista."
+    ],
+    [
+     "nosotros(as)",
+     "traemos",
+     "Traemos las revistas."
+    ],
+    [
+     "vosotros(as)",
+     "traééis",
+     "Traééis los diarios."
+    ],
+    [
+     "ellos/ustedes",
+     "traen",
+     "Traen los periódicos."
+    ]
+   ]
+  },
+  {
+   "title": "poder（能够）",
+   "rows": [
+    [
+     "yo",
+     "puedo",
+     "Puedo ayudarte."
+    ],
+    [
+     "t￺",
+     "puedes",
+     "¿Puedes venir?"
+    ],
+    [
+     "él/ella/usted",
+     "puede",
+     "Puede hacerlo."
+    ],
+    [
+     "nosotros(as)",
+     "podemos",
+     "Podemos estudiar."
+    ],
+    [
+     "vosotros(as)",
+     "podé￩is",
+     "Podé￩is trabajar."
+    ],
+    [
+     "ellos/ustedes",
+     "pueden",
+     "Pueden comprar."
+    ]
+   ]
+  },
+  {
+   "title": "ofrecer（提供，o→ue）",
+   "rows": [
+    [
+     "yo",
+     "ofrezco",
+     "Ofrezco libros."
+    ],
+    [
+     "t￺",
+     "ofreces",
+     "¿Ofreces ayuda?"
+    ],
+    [
+     "él/ella/usted",
+     "ofrece",
+     "Ofrece servicio."
+    ],
+    [
+     "nosotros(as)",
+     "ofrecemos",
+     "Ofrecemos apoyo."
+    ],
+    [
+     "vosotros(as)",
+     "ofrecé￩is",
+     "Ofrecé￩is ideas."
+    ],
+    [
+     "ellos/ustedes",
+     "ofrecen",
+     "Ofrecen ventajas."
+    ]
+   ]
+  },
+  {
+   "title": "pensar（想，e→ie）",
+   "rows": [
+    [
+     "yo",
+     "pienso",
+     "Pienso en ti."
+    ],
+    [
+     "t￺",
+     "piensas",
+     "﾿Piensas eso?"
+    ],
+    [
+     "él/ella/usted",
+     "piensa",
+     "Piensa bien."
+    ],
+    [
+     "nosotros(as)",
+     "pensamos",
+     "Pensamos juntos."
+    ],
+    [
+     "vosotros(as)",
+     "penséáis",
+     "Pensé￡is lo mismo."
+    ],
+    [
+     "ellos/ustedes",
+     "piensan",
+     "Piensan igual."
+    ]
+   ]
+  },
+  {
+   "title": "servir（服务，o→ue）",
+   "rows": [
+    [
+     "yo",
+     "sirvo",
+     "Sirvo la mesa."
+    ],
+    [
+     "t￺",
+     "sirves",
+     "﾿Sirves agua?"
+    ],
+    [
+     "él/ella/usted",
+     "sirve",
+     "Sirve bien."
+    ],
+    [
+     "nosotros(as)",
+     "servimos",
+     "Servimos comida."
+    ],
+    [
+     "vosotros(as)",
+     "servíís",
+     "Servíís también."
+    ],
+    [
+     "ellos/ustedes",
+     "sirven",
+     "Sirven bien."
+    ]
+   ]
+  },
+  {
+   "title": "perder（丢失，e→ie）",
+   "rows": [
+    [
+     "yo",
+     "pierdo",
+     "Pierdo el libro."
+    ],
+    [
+     "t￺",
+     "pierdes",
+     "﾿Pierdes algo?"
+    ],
+    [
+     "él/ella/usted",
+     "pierde",
+     "Pierde tiempo."
+    ],
+    [
+     "nosotros(as)",
+     "perdemos",
+     "Perdemos la llave."
+    ],
+    [
+     "vosotros(as)",
+     "perdé￩is",
+     "Perdé￩is la carta."
+    ],
+    [
+     "ellos/ustedes",
+     "pierden",
+     "Pierden el dinero."
+    ]
+   ]
+  },
+  {
+   "title": "devolver（归还，o→ue）",
+   "rows": [
+    [
+     "yo",
+     "devuelvo",
+     "Devuelvo el libro."
+    ],
+    [
+     "t￺",
+     "devuelves",
+     "¿Devuelves esto?"
+    ],
+    [
+     "él/ella/usted",
+     "devuelve",
+     "Devuelve la carta."
+    ],
+    [
+     "nosotros(as)",
+     "devolvemos",
+     "Devolvemos los platos."
+    ],
+    [
+     "vosotros(as)",
+     "devolvé￩is",
+     "Devolvé￩is también."
+    ],
+    [
+     "ellos/ustedes",
+     "devuelven",
+     "Devuelven las revistas."
+    ]
+   ]
+  },
+  {
+   "title": "adquirir（获得，e→ie）",
+   "rows": [
+    [
+     "yo",
+     "adquiero",
+     "Adquiero libros."
+    ],
+    [
+     "t￺",
+     "adquieres",
+     "﾿Adquieres ayuda?"
+    ],
+    [
+     "él/ella/usted",
+     "adquiere",
+     "Adquiere experiencia."
+    ],
+    [
+     "nosotros(as)",
+     "adquirimos",
+     "Adquirimos conocimiento."
+    ],
+    [
+     "vosotros(as)",
+     "adquirí￭s",
+     "Adquiríís libros."
+    ],
+    [
+     "ellos/ustedes",
+     "adquieren",
+     "Adquieren revistas."
+    ]
+   ]
+  },
+  {
+   "title": "soler（习惯，o→ue）",
+   "rows": [
+    [
+     "yo",
+     "suelo",
+     "Suelo leer."
+    ],
+    [
+     "t￺",
+     "sueles",
+     "¿Sueles venir?"
+    ],
+    [
+     "él/ella/usted",
+     "suele",
+     "Suele llover."
+    ],
+    [
+     "nosotros(as)",
+     "solemos",
+     "Solemos estudiar."
+    ],
+    [
+     "vosotros(as)",
+     "solé￩is",
+     "Solé￩is trabajar."
+    ],
+    [
+     "ellos/ustedes",
+     "suelen",
+     "Suelen comprar."
+    ]
+   ]
+  }
+ ]
+}
