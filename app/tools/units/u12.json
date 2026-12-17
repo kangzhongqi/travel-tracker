@@ -1,0 +1,429 @@
+{
+ "n": 12,
+ "unit": "UNIDAD 12 · 第十二课",
+ "title": "文化礼仪与警告 · No hagas eso",
+ "funciones": [
+  "文化礼仪说明",
+  "导游警告"
+ ],
+ "textos": [
+  {
+   "no": "12-1",
+   "title": "No hagas eso",
+   "actors": [],
+   "mono": "Los hábitos varían según la cultura de los pueblos. Comportamientos que se consideran normales en China, pueden resultar chocantes en otros países. Si quieres ir a España o a otros países de habla española, entonces lee con atención estos consejos: Si una persona todavía no es tu amigo de confianza, no le preguntes así, de buenas a primeras, cuál es su salario; A una chica no le preguntes si está casada o si tiene novio; Si conoces a una mujer con aspecto de tener más de veinticinco años, nunca le hagas esta pregunta: ¿Qué edad tiene?; No telefonees a nadie ni antes de las ocho de la mañana ni después de las once de la noche; Cuando alguien te elogia, diciendo, por ejemplo, que hablas bien español, no le digas: No, lo hablo muy mal. En vez de esto, dale las gracias, sencillamente; Si alguien te hace un regalo, no te limites a agradecerle; tienes que abrir el paquete enseguida y decir algo así como: ¡Qué bonito! Es usted muy amable; Puedo darte muchos otros consejos más, pero, por el momento, creo que ya es suficiente. No los olvides. Y evita hacer lo que no debes.",
+   "monoZh": "习惯因民族文化而不同。在中国被认为正常的行为，在别的国家可能让人震惊。如果你要去西班牙或其他西语国家，请注意这些建议：如果一个人还不是你信任的朋友，别冒失地问工资；别问姑娘是否已婚或有男友；如果你认识一个看起来超过二十五岁的女人，千万别问年龄；别在早上八点前或晚上十一点后打电话；当有人夸你，比如说你西语说得好的时候，别说：不，我说得不好。而是简单地道谢；如果有人送你礼物，别只说谢谢，要马上打开包裹说：真好看！您真好；我还能给你很多建议，但暂时我觉得够了。别忘了。避开不该做的事。"
+  },
+  {
+   "no": "12-2",
+   "title": "Advertencia del guía",
+   "actors": [
+    "Gu￭a",
+    "Turistas"
+   ],
+   "lines": [
+    [
+     "Gu￭a",
+     "Señoras y señores, ya estamos en la zona de las fieras. Por favor, escuchen con atención lo que les voy a decir: No se asomen por las ventanillas.",
+     "女士们先生们，我们已经到野兽区了。请注意听我说的话：别把小窗探出身。"
+    ],
+    [
+     "Guía",
+     "Si quieren tomar fotos, háganlo desde dentro de la furgoneta. Vamos a detenernos de vez en cuando para que observen bien lo que hacen los animales, pero no se apeen por ningún motivo.",
+     "想拍照请在车里面拍。我们会不时停车让你们好好观察动物的行为，但无论如何别下车。"
+    ],
+    [
+     "Guía",
+     "No hablen en voz alta ni hagan ningún ruido, es decir, no molesten ni mucho menos asusten a los animales.",
+     "别大声说话或弄出噪音，也就是别打扰更别吓到动物。"
+    ],
+    [
+     "Guía",
+     "Deben ustedes saber que una fiera enfurecida suele ser muy peligrosa. Si alguna de ellas se acerca demasiado no griten ni la amenacen.",
+     "你们要知道，发狂的野兽通常很危险。如果有谁靠得太近，别喊也别威胁。"
+    ],
+    [
+     "Guía",
+     "Nuestro personal sabe cómo protegerlos. Ah, otra cosa: de ninguna manera, les arrojen comida.",
+     "我们的人知道怎么保护你们。啊，还有一件事：无论如何别扔食物。"
+    ],
+    [
+     "Guía",
+     "¡Eh, tú, muchacho, no te asomes por la ventana! ¿No ves que la furgoneta está atravesando la zona de los leones y las hienas?",
+     "嘿，小伙子，别把身子探出窗外！你没看到旅行车正穿过狮子和鬣狗区吗？"
+    ]
+   ]
+  }
+ ],
+ "vocab": [
+  [
+   "variar",
+   "intr.",
+   "变得不同"
+  ],
+  [
+   "seg￺n",
+   "prep.",
+   "根据"
+  ],
+  [
+   "cultura",
+   "f.",
+   "文化"
+  ],
+  [
+   "pueblo",
+   "m.",
+   "人民"
+  ],
+  [
+   "comportamiento",
+   "m.",
+   "行为举止"
+  ],
+  [
+   "considerar",
+   "tr.",
+   "认为"
+  ],
+  [
+   "normal",
+   "adj.",
+   "正常的"
+  ],
+  [
+   "resultar",
+   "intr.",
+   "结果是……"
+  ],
+  [
+   "chocante",
+   "adj.",
+   "令人奇怪的"
+  ],
+  [
+   "habla",
+   "f.",
+   "说，讲"
+  ],
+  [
+   "consejo",
+   "m.",
+   "劝告"
+  ],
+  [
+   "confianza",
+   "f.",
+   "信任"
+  ],
+  [
+   "de buenas a primeras",
+   "loc. adv.",
+   "突兀，冒失"
+  ],
+  [
+   "salario",
+   "m.",
+   "工资"
+  ],
+  [
+   "casar(se)",
+   "tr./prnl.",
+   "结婚"
+  ],
+  [
+   "aspecto",
+   "m.",
+   "样子"
+  ],
+  [
+   "telefonear",
+   "tr.",
+   "打电话"
+  ],
+  [
+   "elogiar",
+   "tr.",
+   "夸奖"
+  ],
+  [
+   "en vez de",
+   "loc. adv.",
+   "不……而……"
+  ],
+  [
+   "sencillamente",
+   "adv.",
+   "就，仅仅"
+  ],
+  [
+   "limitarse",
+   "prnl.",
+   "限于"
+  ],
+  [
+   "agradecer",
+   "tr.",
+   "感谢"
+  ],
+  [
+   "enseguida",
+   "adv.",
+   "马上"
+  ],
+  [
+   "por el momento",
+   "loc. adv.",
+   "暂时"
+  ],
+  [
+   "olvidar(se)",
+   "tr./prnl.",
+   "忘记"
+  ],
+  [
+   "evitar",
+   "tr.",
+   "避免"
+  ],
+  [
+   "deber",
+   "tr.",
+   "应当"
+  ],
+  [
+   "advertencia",
+   "f.",
+   "警告"
+  ],
+  [
+   "guía",
+   "m./f.",
+   "导游"
+  ],
+  [
+   "furgoneta",
+   "f.",
+   "旅行车"
+  ],
+  [
+   "acercar(se)",
+   "tr./prnl.",
+   "靠近"
+  ],
+  [
+   "parque",
+   "m.",
+   "公园"
+  ],
+  [
+   "natural",
+   "adj.",
+   "自然的"
+  ],
+  [
+   "africano, na",
+   "adj.",
+   "非洲的"
+  ],
+  [
+   "grupo",
+   "m.",
+   "团队"
+  ],
+  [
+   "fiera",
+   "f.",
+   "野兽"
+  ],
+  [
+   "asomarse",
+   "prnl.",
+   "探出身"
+  ],
+  [
+   "ventanilla",
+   "f.",
+   "小窗口"
+  ],
+  [
+   "foto",
+   "f.",
+   "照片"
+  ],
+  [
+   "dentro de",
+   "loc. adv.",
+   "在里面"
+  ],
+  [
+   "detenerse",
+   "prnl.",
+   "停住"
+  ],
+  [
+   "de vez en cuando",
+   "loc. adv.",
+   "偶尔"
+  ],
+  [
+   "observar",
+   "tr.",
+   "观察"
+  ],
+  [
+   "por ningún motivo",
+   "loc. adv.",
+   "任何情况下不得"
+  ],
+  [
+   "ruido",
+   "m.",
+   "噪音"
+  ],
+  [
+   "ni mucho menos",
+   "loc. adv.",
+   "更不要"
+  ],
+  [
+   "asustar(se)",
+   "tr./prnl.",
+   "使害怕"
+  ],
+  [
+   "animal",
+   "m.",
+   "动物"
+  ],
+  [
+   "enfurecer(se)",
+   "tr./prnl.",
+   "使愤怒"
+  ],
+  [
+   "demasiado",
+   "adv.",
+   "太"
+  ],
+  [
+   "amenazar",
+   "tr.",
+   "威胁"
+  ],
+  [
+   "proteger",
+   "tr.",
+   "保护"
+  ],
+  [
+   "de ninguna manera",
+   "loc. adv.",
+   "无论如何不要"
+  ],
+  [
+   "arrojar",
+   "tr.",
+   "抛"
+  ],
+  [
+   "atravesar",
+   "tr.",
+   "穿过"
+  ],
+  [
+   "león, na",
+   "m./f.",
+   "狮子"
+  ],
+  [
+   "hiena",
+   "f.",
+   "鬣狗"
+  ]
+ ],
+ "gramatica": [
+  {
+   "t": "否定命令式不规则变位（一）",
+   "body": "decir→no digas、hacer→no hagas、oír→no oigas、poner→no pongas、salir→no salgas、tener→no tengas、traer→no traigas、venir→no vengas（tú）；nosotros→no digamos…；ustedes→no digan…。"
+  },
+  {
+   "t": "否定命令式不规则变位（二）",
+   "body": "contar→no cuentes、entender→no entiendas、pensar→no pienses、volver→no vuelvas（tú）；nosotros→no contemos…；ustedes→no cuenten…。"
+  },
+  {
+   "t": "肯定命令式代词附着",
+   "body": "肯定命令后代词附在动词后合写（pásemelo、dígame、pruébeselo）。"
+  }
+ ],
+ "fonetica": [
+  {
+   "t": "辅音连缀 bl / cl / dr / gl / fl / tr",
+   "body": "bl（blanco）、cl（claro）、dr（drama）、gl（gluten）、fl（flaco）、tr（tres）——快速过渡。"
+  }
+ ],
+ "ejercicios": [
+  {
+   "type": "fill",
+   "title": "练习一 · 否定命令式变位",
+   "items": [
+    [
+     "no ______ / no hagas / no oigas / no pongas",
+     "digas"
+    ],
+    [
+     "no salgas / no ______ / no traigas / no vengas",
+     "tengas"
+    ],
+    [
+     "no contemos / no ______ / no pensemos / no volvamos",
+     "entendamos"
+    ],
+    [
+     "no cuenten / no ______ / no piensen / no vuelvan",
+     "entiendan"
+    ]
+   ]
+  },
+  {
+   "type": "blank",
+   "title": "练习二 · 文化礼仪填空",
+   "dialog": [
+    [
+     "—",
+     "Si una persona no es tu amigo de ______, no le preguntes su salario.",
+     "confianza"
+    ],
+    [
+     "—",
+     "No le preguntes a una chica si está ______ o si tiene novio.",
+     "casada"
+    ],
+    [
+     "—",
+     "Cuando alguien te ______ , dale las gracias, sencillamente.",
+     "elogia"
+    ],
+    [
+     "—",
+     "Si alguien te hace un regalo, no te ______ a agradecerle.",
+     "limites"
+    ]
+   ]
+  },
+  {
+   "type": "oral",
+   "title": "练习三 · 口头问答（参考答案）",
+   "qa": [
+    [
+     "□ ¿Qué consejos da el texto?",
+     "■ No preguntes el salario ni la edad ni el estado civil."
+    ],
+    [
+     "□ ¿Qué dice el guía?",
+     "■ No se asomen por las ventanillas."
+    ]
+   ]
+  }
+ ]
+}

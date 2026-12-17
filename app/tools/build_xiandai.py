@@ -245,6 +245,8 @@ _u10 = _json.load(open(_os.path.join(_os.path.dirname(__file__), "units", "u10.j
 COURSES.append(_u10)
 _u11 = _json.load(open(_os.path.join(_os.path.dirname(__file__), "units", "u11.json"), encoding="utf-8"))
 COURSES.append(_u11)
+_u12 = _json.load(open(_os.path.join(_os.path.dirname(__file__), "units", "u12.json"), encoding="utf-8"))
+COURSES.append(_u12)
 
 # ============ 纸本教材风模板 ============
 PAGE_CSS = """
@@ -512,7 +514,7 @@ def build_course(u):
     data = normalize_bad_chars(data)
     html = PAGE_TMPL.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     html = html.replace("__BUILD__", BUILD)
-    html = html.replace("__LOCAL__", "第一册 · 1-11 / 16 课")
+    html = html.replace("__LOCAL__", "第一册 · 1-12 / 16 课")
     html = html.replace("__U__", u["unit"]).replace("__T__", u["title"])
     fp = f"{R}/xiandai-{u['n']}.html"
     open(fp, "w", encoding="utf-8").write(html)
@@ -605,7 +607,7 @@ idx = """<!DOCTYPE html>
     <span class="bookmark">现代西班牙语</span>
     <h1>辅助学习课程 <em>第一册</em></h1>
   </div>
-  <p class="subline">按现西教材五板块（交际 → 课文 → 词汇 → 语法语音 → 练习）交互化 · 已完成 <b>11 / 16 课</b>，逐课扩展中 · 学习标记自动云同步</p>
+  <p class="subline">按现西教材五板块（交际 → 课文 → 词汇 → 语法语音 → 练习）交互化 · 已完成 <b>12 / 16 课</b>，逐课扩展中 · 学习标记自动云同步</p>
 __CARDS__
   <a class="course" href="xiandai-practice.html" style="border-left-color:var(--warn)">
     <span class="no">练习中心</span>
