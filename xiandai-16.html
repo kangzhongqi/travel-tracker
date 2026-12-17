@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>现西第一册 · UNIDAD 16 · 第十六课</title>
+<style>
+:root{--paper:#F5F0E4;--card:#FFFEF8;--ink:#2D2A24;--ink2:#57503F;--sub:#8B8271;--accent:#A63A2B;--accent2:#C05843;--wash:#F0E6D2;--border:#E2D8C2;--gold:#8B5E3C;--ok:#3E7C4F;--no:#B3402F;--warn:#B07C2A;--serif:"Songti SC","STSong","SimSun",serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 90% 60% at 50% -5%,rgba(166,58,43,.05),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:26px 22px 70px}
+.masthead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:4px double var(--gold);padding-bottom:14px;margin-bottom:18px}
+.back{color:var(--ink2);text-decoration:none;font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+.bookmark{font-family:var(--serif);font-size:13px;color:#fff;background:var(--accent);padding:6px 14px;border-radius:4px 4px 0 0;font-weight:700;letter-spacing:2px}
+h1{font-family:var(--serif);font-size:25px;font-weight:900;letter-spacing:1px;color:var(--ink)}
+h1 em{font-style:normal;color:var(--accent)}
+.subline{font-size:13.5px;color:var(--ink2);margin-top:8px;line-height:1.8}
+.subline b{color:var(--gold)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab{padding:9px 16px;border:1px solid var(--border);background:var(--card);color:var(--ink2);font-size:14px;cursor:pointer;border-radius:0 0 10px 10px;border-top:3px solid var(--gold);opacity:.85;font-family:var(--serif);font-weight:700}
+.tab.on{color:var(--accent);border-top-color:var(--accent);background:#fff}
+.panel{display:none;animation:fadeIn .3s}
+.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:0 2px 6px rgba(90,70,40,.06)}
+.card h3{font-family:var(--serif);font-size:17px;color:var(--ink);margin-bottom:10px;padding-left:12px;border-left:4px solid var(--accent)}
+.hint{font-size:13px;color:var(--sub);line-height:1.8}
+.tline{padding:11px 14px;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;margin-bottom:7px;cursor:pointer;background:#fff;transition:all .15s}
+.tline:hover{border-color:var(--gold);background:var(--wash)}
+.tline .spk{font-family:var(--serif);font-size:12px;color:var(--accent);font-weight:800;margin-right:10px;min-width:64px;display:inline-block}
+.tline .es{font-size:15.5px;line-height:1.75}
+.tline .zh{display:none;font-size:13.5px;color:var(--ink2);margin-top:6px;padding-top:6px;border-top:1px dashed var(--border)}
+.tline.open .zh{display:block}
+.mono{padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;background:#fff;font-size:15.5px;line-height:2;cursor:pointer}
+.mono .zh{display:none;font-size:13.5px;color:var(--ink2);margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);line-height:1.9}
+.mono.open .zh{display:block}
+.showall{font-size:13px;color:var(--accent);cursor:pointer;padding:5px 14px;border:1px solid var(--accent);border-radius:999px;display:inline-block;margin-top:8px;background:#fff}
+.vrow{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;background:#fff}
+.vrow:hover{background:var(--wash)}
+.vrow.m1 .es{color:var(--ok)} .vrow.m2 .es{color:var(--warn)} .vrow.m3 .es{color:var(--no)}
+.vrow .es{font-size:15.5px;font-weight:700;min-width:150px}
+.vrow .pos{font-size:12px;color:var(--sub);min-width:80px;font-style:italic}
+.vrow .zh{font-size:14px;color:var(--ink2);flex:1}
+.vrow .mark{font-size:14px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:12.5px}
+.stat span{padding:5px 12px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--ink2)}
+.gcard{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:18px 20px;cursor:pointer;margin-bottom:12px}
+.gcard:hover{border-color:var(--gold)}
+.gcard .gt{font-family:var(--serif);font-size:16.5px;font-weight:900;color:var(--accent);margin-bottom:6px}
+.gcard .gs{font-size:12px;color:var(--sub)}
+.gcard .gp{font-size:14.5px;color:var(--ink2);line-height:2;display:none}
+.gcard.open .gp{display:block}
+.gcard.open .gs{display:none}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;background:#fff}
+.tbl th,.tbl td{padding:10px 14px;border:1px solid var(--border);text-align:left}
+.tbl th{font-family:var(--serif);background:var(--wash);color:var(--ink2);font-size:13px}
+.tbl td{color:var(--ink2);font-size:14.5px}
+.tbl td.vf{color:var(--accent);font-weight:800;font-family:var(--serif)}
+.exitem{padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fff}
+.exitem .stem{font-size:15px;line-height:1.9}
+.exitem .stem b{color:var(--accent)}
+input.q{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink);font-size:15px;outline:none;margin:4px 0;font-family:inherit}
+input.q:focus{border-color:var(--accent);background:#fff}
+.dline{padding:9px 12px;border-left:3px solid var(--gold);margin-bottom:6px;font-size:14.5px;line-height:2;color:var(--ink2);background:#fff;border-radius:0 8px 8px 0}
+.dline b{color:var(--accent)}
+.exp{margin-top:8px;padding:10px 14px;border-radius:8px;background:var(--wash);border-left:3px solid var(--gold);font-size:13.5px;color:var(--ink2);line-height:1.9}
+.exp b{color:var(--accent)}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent)}
+.note{font-size:12px;color:var(--sub);margin-top:18px;text-align:center;line-height:1.9;border-top:1px solid var(--border);padding-top:14px}
+.empty{text-align:center;color:var(--sub);font-size:14px;padding:20px 0}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media print{.tabs,.back{display:none!important}}
+</style>
+</head>
+<body data-build="20261217-2132">
+<div class="wrap">
+  <div class="masthead">
+    <a class="back" href="xiandai.html">← 课程目录</a>
+    <span class="bookmark">现西第一册</span>
+    <h1>UNIDAD 16 · 第十六课 <em>家务与家庭 · En casa</em></h1>
+    <span class="showall" style="margin-left:auto">第一册 · 1-16 / 16 课</span>
+  </div>
+  <p class="subline" id="funciones"></p>
+
+  <div class="tabs">
+    <button class="tab on" data-p="texto">📖 课文精读</button>
+    <button class="tab" data-p="vocab">🃏 词汇表</button>
+    <button class="tab" data-p="gram">📐 语法精讲</button>
+    <button class="tab" data-p="fone">🔊 语音语调</button>
+    <button class="tab" data-p="ej">✏️ 课后练习</button>
+  </div>
+
+  <div class="panel on" id="p-texto"></div>
+  <div class="panel" id="p-vocab"></div>
+  <div class="panel" id="p-gram"></div>
+  <div class="panel" id="p-fone"></div>
+  <div class="panel" id="p-ej"></div>
+
+  <p class="note">📘 素材来源：《现代西班牙语 学生用书1》（董燕生/刘建，外研社）本地教材 + 官方课后答案 · 教学法：变位脱口而出 / 课后练习反复操练<br>数据存本机浏览器（键 xd_uUNIDAD 16 · 第十六课） · build 20261217-2132</p>
+</div>
+<script>
+window.XD = {"n":16,"unit":"UNIDAD 16 · 第十六课","title":"家务与家庭 · En casa","funciones":["描述家务分工","母女电话"],"textos":[{"no":"16-1","title":"En casa","actors":["Román Gutiérrez","Clotilde Muñoz"],"mono":"Román Gutiérrez y Clotilde Muñoz llevan cuatro años casados. Los dos – jóvenes, guapos, inteligentes y buenos profesionales – forman un buen matrimonio, y es posible, por eso, que muchos los envidien. Él es médico y trabaja en un hospital público; ella es farmacéutica y administra una farmacia. Como la pareja trabaja en distintos centros, tiene horarios diferentes. Por la mañana suelen salir juntos de casa, pero por la tarde, raras veces regresan a la misma hora. De modo que cualquiera que llegue antes a casa, se encarga de la mayor parte de los quehaceres domésticos. Lo primero que hace el que llega más temprano, luego de cambiarse de ropa, es ponerse a barrer, a fregar, a lavar, es decir, a trabajar hasta dejarlo todo en orden. Cuando llega el otro, al ver que toda la casa está bien arreglada y reluciente, se olvida del cansancio y sonríe con alegría y satisfacción. En la cocina, también todo está a punto: las verduras bien lavadas, la carne aliñada, los cacharros y utensilios necesarios, limpios y en su sitio. Solo hace falta que alguien encienda el fuego y se ponga a cocinar. Gracias, cariño – es la frase que se repite todos los días en la casa de Román y Clotilde.","monoZh":"罗曼·古铁雷斯和克罗蒂尔德·穆尼奥斯结婚四年了。两人——年轻、好看、聪明、职业好——组成一对好夫妻，因此可能很多人羡慕他们。他是医生，在公立医院工作；她是药剂师，管理一家药房。这对夫妻工作地点不同，作息也不同。早上通常一起出门，但下午很少同时回家。谁先到家谁就负责大部分家务。先到的人换好衣服后第一件事是扫地、擦地、洗东西，也就是干活直到一切整齐。另一个到家时，看到全屋收拾得锃亮，就忘了疲惫，微笑带着喜悦和满足。厨房里也一切就绪：蔬菜洗好，肉调好料，锅碗用具干净归位。只差有人开火做饭了。谢谢，亲爱的——这是罗曼和克罗蒂尔德家每天重复的话。"},{"no":"16-2","title":"Madre e hija","actors":["Madre","Hija"],"lines":[["Madre","Amparo, es posible que me demore en hacer algunas compras. Temo que por esto se retrase la cena. ¿Hace falta que lleve algo ya preparado?","安帕罗，我买东西可能慢了。怕因此晚饭推迟。需要我带点现成的吗¡"],["Hija","No es necesario. Más bien, trae pan, que ya no tenemos.","不用。相反，带点面包，我们没了。"],["Madre","¿Sabes? Quiero decirte una cosa: hoy, por salir rápido, dejé la casa hecha una pocilga. Todo ha quedado sucio y en desorden.","知道吗¡我想告诉你一件事：今天出门急，家里弄得一团糟。全都脏了乱了。"],["Hija","No te preocupes, mamá. Mira, para que estés tranquila, te digo que las camas ya están hechas; la sala, los dormitorios, los baños y la cocina están bien arreglados y relucientes. Además, la ropa, las sábanas y las toallas están lavadas y tendidas.","别担心，妈。看，为了让你放心，我告诉你床铺好了；客厅、卧室、卫生间和厨房都收拾得锃亮。还有衣服、床单和毛巾都洗好晾了。"],["Hija","Creo que ya están casi secas. Hasta la fregona, tanto tiempo estropeada, ya está reparada.","我觉得快干了。连墩布都修好了。"],["Hija","Tengo una sorpresa para ti, pero pienso que es mejor que te lo diga ahora: voy a preparar un pescado bastante especial según una receta que acabo de aprender en la televisión. El pescado ya está aliñado. Mmm, ¡qué olor tan agradable! Imagínate el sabor que va a tener cuando esté cocinado. Ya te veo chupándote los dedos.","我有惊喜给你，但我想现在告诉你：我要做一道特别的鱼，按我刚在电视上学的食谱。鱼已调好料。嗯，多香¡想象煮熟后多好吃。我都能看到你舔手指了。"],["Madre","Gracias, hija. Eres un encanto. Hasta más tarde.","谢谢，女儿。你真好。待会儿见。"]]}],"vocab":[["casado, da","p. p.","已婚"],["inteligente","adj.","聪明"],["formar","tr.","组成"],["matrimonio","m.","夫妻"],["público, ca","adj.","公共的"],["farmacéutico, ca","m./f.","药剂师"],["administrar","tr.","管理"],["farmacia","f.","药房"],["pareja","f.","夫妻"],["distinto, ta","adj.","不同的"],["junto, ta","adj.","一起的"],["raras veces","","很少几次"],["cualquiera","pron.","任何一个"],["mayor parte","","大部分"],["quehaceres","m. pl.","活儿"],["doméstico, ca","adj.","家里的"],["cambiarse","prnl.","换衣服"],["en orden","","整齐"],["arreglar","tr./prnl.","收拾，整理"],["reluciente","adj.","锃亮"],["cansancio","m.","疲劳"],["sonreír","intr.","微笑"],["satisfacción","f.","满意"],["a punto","loc. adv.","就绪"],["aliñar","tr.","调制"],["cacharro","m.","锅碗"],["utensilio","m.","用具"],["sitio","m.","地方"],["hacer falta","","必须"]],"gramatica":[{"t":"过去分词 (I)","body":"-ar→-ado、-er/-ir→-ido（trabajado、comido、vivido）。不规则：abierto、dicho、escrito、hecho、puesto、roto、visto、vuelto。代词式动词过去分词不加代词。可作形容词，与名词性数一致。"},{"t":"系动词 SER 与 ESTAR 的区别","body":"ser 表本质/身份（Soy de China.）；estar 表状态/位置（Estoy en la clase.）。ser 表语可为名词或形容词；estar 表语通常只形容词。"},{"t":"动词短语 LLEVAR + P.P.","body":"llevar + 过去分词表「已经……多久」：Ernesto y Susana ya llevan cuatro años casados.（欧内斯托和苏珊娜已婚四年了。）"},{"t":"形容词短句","body":"部分形容词前置遇阳性单数名词截尾：un buen chico（不是 un bueno chico）。"}],"fonetica":[{"t":"听力辨音与听写训练","body":"配套音频 16-6 听力辨音、16-7 短文听口头复述。"}],"ejercicios":[{"type":"fill","title":"练习一 · 过去分词","items":[["trabajado / ______ / vivido","comido"],["abierto / ______ / escrito / hecho","dicho"],["puesto / ______ / visto / vuelto","roto"],["Ernesto y Susana ya llevan cuatro años ______ .","casados"]]},{"type":"blank","title":"练习二 · 家务填空","dialog":[["—","Román es ______ y ella es farmacéutica.","médico"],["—","Por la mañana suelen salir ______ de casa.","juntos"],["—","Lo primero que hace el que llega es ______ a barrer.","ponerse"],["—","Gracias, ______ – es la frase que se repite todos los días.","cariño"]]},{"type":"oral","title":"练习三 · 口头问答（参考答案）","qa":[["□ ¿Qué trabaja Román?","■ Es médico en un hospital público."],["□ ¿Qué hace la hija?","■ Preparar un pescado especial."]]}],"conj":[{"title":"IR 现在时变位（完全不规则）","rows":[["yo","voy","Voy al instituto."],["tú","vas","¿Adónde vas?"],["él/ella/usted","va","Él va al colegio."],["nosotros(as)","vamos","Vamos al hospital."],["vosotros(as)","vais","¿Vais a la universidad?"],["ellos/ustedes","van","Van a la escuela."]],"note":"a + el 缩合为 al。"},{"title":"非重读物主形容词速查","rows":[["我的","mi / mis","mis padres"],["你的","tu / tus","tu novio"],["他/她/您的","su / sus","sus amigos"],["我们的","nuestro/a/s/as","nuestra habitación"],["你们的","vuestro/a/s/as","vuestro dormitorio"],["他们的/诸位的","su / sus","sus hermanos"]],"note":"nuestro/vuestro 随名词变性数，其余只变数。"}]};
+</script>
+<script>
+
+(function(){
+var D = window.XD;
+document.getElementById("funciones").innerHTML = "交际功能：" + D.funciones.map(function(f){ return "<b>" + f + "</b>"; }).join(" · ");
+
+document.querySelectorAll(".tab").forEach(function(t){
+  t.onclick = function(){
+    document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("on"); });
+    t.classList.add("on");
+    document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("on"); });
+    document.getElementById("p-" + t.dataset.p).classList.add("on");
+  };
+});
+
+/* 课文精读 */
+var pT = document.getElementById("p-texto");
+var h = "";
+D.textos.forEach(function(tx, i){
+  h += '<div class="card"><h3>' + tx.no + ' · ' + tx.title + '</h3>';
+  if(tx.actors && tx.actors.length) h += '<div class="hint" style="margin-bottom:10px">出场：' + tx.actors.join(' / ') + ' · 点击句子显示中文</div>';
+  if(tx.intro) h += '<div class="tline"><span class="es">' + tx.intro + '</span><span class="zh">' + tx.introZh + '</span></div>';
+  if(tx.mono){ h += '<div class="mono"><span class="es">' + tx.mono + '</span><span class="zh">' + tx.monoZh + '</span></div>'; }
+  (tx.lines || []).forEach(function(l){
+    h += '<div class="tline"><span class="spk">' + l[0] + '</span><span class="es">' + l[1] + '</span><span class="zh">' + l[2] + '</span></div>';
+  });
+  h += '<span class="showall" data-a="' + i + '">⇕ 显示全部中文</span></div>';
+});
+pT.innerHTML = h;
+pT.querySelectorAll(".tline, .mono").forEach(function(el){ el.onclick = function(){ el.classList.toggle("open"); }; });
+pT.querySelectorAll(".showall").forEach(function(b){
+  b.onclick = function(){
+    var box = b.parentNode.querySelectorAll(".tline, .mono");
+    var anyClosed = Array.prototype.some.call(box, function(x){ return !x.classList.contains("open"); });
+    box.forEach(function(x){ x.classList.toggle("open", anyClosed); });
+    b.textContent = anyClosed ? "⇕ 隐藏全部中文" : "⇕ 显示全部中文";
+  };
+});
+
+/* 词汇表 */
+var VKEY = "xd_u" + D.n + "_vocab";
+function vload(){ try{ return JSON.parse(localStorage.getItem(VKEY)) || {} }catch(e){ return {} } }
+var VM = vload();
+var pV = document.getElementById("p-vocab");
+function renderVocab(){
+  var c = [0, 0, 0, 0];
+  D.vocab.forEach(function(w){ c[VM[w[0]] || 0]++; });
+  var h2 = '<div class="card"><h3>VOCABULARIO · 本课词汇（' + D.vocab.length + ' 条）</h3>'
+    + '<div class="hint">点击词条循环标记：未标 → ✅ 认识 → 🟡 模糊 → ❌ 不认识（与遗忘曲线复习联动的前提，先本地）</div>'
+    + '<div class="stat"><span style="color:var(--ok)">✅ ' + c[1] + '</span><span style="color:var(--warn)">🟡 ' + c[2] + '</span><span style="color:var(--no)">❌ ' + c[3] + '</span><span>未标 ' + c[0] + '</span>'
+    + '<span style="flex:100%"></span><span class="showall" id="vreset">重置标记</span></div></div>'
+    + '<div class="card" style="padding:6px 0">';
+  D.vocab.forEach(function(w){
+    var lv = VM[w[0]] || 0;
+    h2 += '<div class="vrow m' + lv + '" data-w="' + w[0] + '"><span class="es">' + w[0] + '</span><span class="pos">' + (w[1] || "—") + '</span><span class="zh">' + w[2] + '</span><span class="mark">' + ["", "✅", "🟡", "❌"][lv] + '</span></div>';
+  });
+  h2 += '</div>';
+  pV.innerHTML = h2;
+  pV.querySelectorAll(".vrow").forEach(function(r){
+    r.onclick = function(){
+      var w = r.dataset.w;
+      VM[w] = ((VM[w] || 0) + 1) % 4;
+      if(VM[w] === 0) delete VM[w];
+      localStorage.setItem(VKEY, JSON.stringify(VM));
+      renderVocab();
+    };
+  });
+  document.getElementById("vreset").onclick = function(){
+    if(confirm("重置本课全部标记？")){ VM = {}; localStorage.setItem(VKEY, "{}"); renderVocab(); }
+  };
+}
+renderVocab();
+
+/* 语法 + 语音 */
+function renderCards(panelId, list){
+  var p = document.getElementById(panelId);
+  p.innerHTML = list.map(function(g){
+    return '<div class="gcard"><div class="gt">' + g.t + '</div><div class="gs">🃏 点击展开</div><div class="gp">' + g.body + '</div></div>';
+  }).join("");
+  p.querySelectorAll(".gcard").forEach(function(c){ c.onclick = function(){ c.classList.toggle("open"); }; });
+}
+renderCards("p-gram", D.gramatica);
+renderCards("p-fone", D.fonetica);
+
+/* 变位表（语法区追加） */
+if(D.conj){
+  var pg = document.getElementById("p-gram");
+  D.conj.forEach(function(c){
+    var hT = '<div class="card"><h3>' + c.title + '</h3><table class="tbl"><tr><th>人称</th><th>变位</th>' + (c.ex ? "<th>例句</th>" : "") + "</tr>";
+    c.rows.forEach(function(r){
+      hT += "<tr><td>" + r[0] + '</td><td class="vf">' + r[1] + "</td>" + (c.ex ? "<td>" + (r[2] || "") + "</td>" : "") + "</tr>";
+    });
+    pg.insertAdjacentHTML("beforeend", hT + "</table>" + (c.note ? '<div class="hint" style="margin-top:6px">' + c.note + "</div>" : "") + "</div>");
+  });
+}
+
+/* 课后练习 */
+var pE = document.getElementById("p-ej");
+function norm(t){ return String(t).toLowerCase().replace(/[\s\-\u2013]/g, "").replace(/á/g, "a").replace(/é/g, "e").replace(/í/g, "i").replace(/ó/g, "o").replace(/ú/g, "u"); }
+var hE = "";
+D.ejercicios.forEach(function(ex, i){
+  hE += '<div class="card"><h3>' + ex.title + "</h3>";
+  if(ex.type === "plural" || ex.type === "syllable" || ex.type === "fill" || ex.type === "hourfill"){
+    var label = ex.type === "plural" ? "复数形式" : (ex.type === "syllable" ? "音节划分（用 - 分隔）" : (ex.type === "hourfill" ? "西语钟点表达" : "完整拼写"));
+    ex.items.forEach(function(it, j){
+      hE += '<div class="exitem"><div class="stem">→ <b>' + it[0] + "</b></div>"
+        + '<input class="q" id="ei-' + i + "-" + j + '" placeholder="输入' + label + '，回车判定">'
+        + '<div class="exp" id="ef-' + i + "-" + j + '" style="display:none"></div></div>';
+    });
+  } else if(ex.type === "blank"){
+    ex.dialog.forEach(function(l){
+      if(!l[1]){ hE += '<div class="dline"><b>' + l[0] + "</b> " + (l[1] || "") + "</div>"; return; }
+      var parts = l[1].split("______");
+      var anss = l[2].split("|");
+      hE += '<div class="dline"><b>' + l[0] + "</b> ";
+      parts.forEach(function(p, k){
+        hE += p;
+        if(k < parts.length - 1){
+          hE += '<input class="q qb" data-ans="' + anss[Math.min(k, anss.length - 1)] + '" style="display:inline-block;width:130px;padding:5px 10px;margin:0 4px" placeholder="？">';
+        }
+      });
+      hE += "</div>";
+    });
+  } else if(ex.type === "oral"){
+    ex.qa.forEach(function(q){ hE += '<div class="dline">' + q[0] + '<br>➜ <b>' + q[1] + "</b></div>"; });
+    hE += '<div class="hint" style="margin-top:8px">先自己口头完成再对照参考答案；听写配合教材 MP3。</div>';
+  }
+  hE += "</div>";
+});
+pE.innerHTML = hE;
+D.ejercicios.forEach(function(ex, i){
+  if(ex.type === "plural" || ex.type === "syllable" || ex.type === "fill" || ex.type === "hourfill"){
+    ex.items.forEach(function(it, j){
+      var inp = document.getElementById("ei-" + i + "-" + j);
+      var fb = document.getElementById("ef-" + i + "-" + j);
+      function judge(){
+        var ok = inp.value.trim() !== "" && norm(inp.value) === norm(it[1]);
+        fb.style.display = "block";
+        fb.innerHTML = ok ? "<b>✅ 正确</b>" : "<b>❌</b> 正确答案：<b>" + it[1] + "</b>";
+        inp.style.borderColor = ok ? "var(--ok)" : "var(--no)";
+      }
+      inp.addEventListener("keyup", function(e){ if(e.key === "Enter") judge(); });
+      inp.addEventListener("blur", function(){ if(inp.value.trim()) judge(); });
+    });
+  }
+});
+pE.querySelectorAll(".qb").forEach(function(q){
+  q.addEventListener("keyup", function(e){
+    if(e.key !== "Enter") return;
+    var ok = q.value.trim() !== "" && norm(q.value) === norm(q.dataset.ans);
+    q.style.borderColor = ok ? "var(--ok)" : "var(--no)";
+    if(!ok) q.placeholder = q.dataset.ans;
+  });
+});
+})();
+
+</script>
+<script>
+(function(){
+  var VER = "20261217-2132";
+  var el = document.createElement('div');
+  el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147482000;display:none;font-size:12.5px;font-family:-apple-system,"PingFang SC",sans-serif;background:rgba(166,58,43,.12);color:#A63A2B;border:1px solid rgba(166,58,43,.5);border-radius:10px;padding:9px 16px;cursor:pointer';
+  el.textContent = '🔁 检测到新版本 · 点击刷新';
+  el.onclick = function(){ location.reload(); };
+  document.body.appendChild(el);
+  fetch(location.pathname, { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+    var m = t.match(/data-build="([^"]+)"/);
+    if(m && m[1] !== VER) el.style.display = 'block';
+  }).catch(function(){});
+})();
+</script>
+<script src="site-auth.js?v=4"></script>
+</body>
+</html>
