@@ -675,7 +675,7 @@ function vqDraw(){
   }
   var q = vq.bank[vq.qi];
   var isPret = q.tense.indexOf("pret") >= 0;
-  var tenseLabel = isPret ? "pretérito" : "presente";
+  var tenseLabel = isPret ? "简单过去时" : "现在时";
   var subjLabel = q.subj || "yo";
   var verbZh = CONJ[q.v] && CONJ[q.v].t ? CONJ[q.v].t : "";
   var pct = Math.round(vq.qi / vq.bank.length * 100);
@@ -697,7 +697,7 @@ function vqDraw(){
   // 反向选择：给变位，选原形+人称
   if(vqMode === "reverse"){
     var ans = q.ans;
-    var correctStr = q.v + " ﾷ " + (q.tense.indexOf("pret") >= 0 ? "pretérito" : "presente") + " ﾷ " + (q.subj || "yo");
+    var correctStr = q.v + " ﾷ " + (q.tense.indexOf("pret") >= 0 ? "简单过去时" : "现在时") + " ﾷ " + (q.subj || "yo");
     var reverseOpts = vqReverseOpts(q);
     area.innerHTML = '<div class="card" style="border-color:rgba(16,185,129,.4)">'
       + '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><span class="hint">第 '+(vq.qi+1)+' / '+vq.bank.length+' 题 · 已对 '+vq.ok+'</span>'
@@ -727,7 +727,7 @@ function vqListenSentence(q){
   // 给西语原句（含空格），学生选变位
   var subjMap = { yo: "Yo", "tú": "T￺", "￩l": "Él", "ella": "Ella", "usted": "Usted", nosotros: "Nosotros", nosotras: "Nosotras", vosotros: "Vosotros", vosotras: "Vosotras", ellos: "Ellos", ellas: "Ellas", ustedes: "Ustedes" };
   var subj = subjMap[q.subj] || "Yo";
-  var tense = q.tense.indexOf("pret") >= 0 ? "preterito" : "presente";
+  var tense = q.tense.indexOf("pret") >= 0 ? "简单过去时" : "现在时";
   var verb = q.v;
   return subj + " " + verb + " " + tense + " → ???";
 }
@@ -751,11 +751,11 @@ function vqListenOpts(q){
 }
 function vqReverseOpts(q){
   // 给变位，选原形+时态+人称
-  var correct = q.v + " ﾷ " + (q.tense.indexOf("pret") >= 0 ? "pretérito" : "presente") + " ﾷ " + (q.subj || "yo");
+  var correct = q.v + " ﾷ " + (q.tense.indexOf("pret") >= 0 ? "简单过去时" : "现在时") + " ﾷ " + (q.subj || "yo");
   var distractors = [];
   D.verbQuiz.forEach(function(x){
     if(x.v !== q.v && distractors.length < 3){
-      var d = x.v + " · " + (x.tense.indexOf("pret") >= 0 ? "pretérito" : "presente") + " ﾷ " + (x.subj || "yo");
+      var d = x.v + " · " + (x.tense.indexOf("pret") >= 0 ? "简单过去时" : "现在时") + " ﾷ " + (x.subj || "yo");
       if(distractors.indexOf(d) < 0) distractors.push(d);
     }
   });
@@ -781,7 +781,7 @@ function bindVqOpts(area, q){
       });
       var ex = document.createElement("div");
       ex.style.cssText = "margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--card2);border-left:3px solid var(--accent);font-size:12.5px;color:var(--text2);line-height:1.7";
-      ex.innerHTML = '<b style="color:'+(right?"var(--accent2)":"var(--danger)")+'">'+(right?"✓":"✗")+'</b> '+(q.reverse ? ('正确：'+q.orig+' · '+(q.tense.indexOf("pret")>=0?"pretérito":"presente")+' · '+(q.subj||"yo")) : ('正确答案：'+q.ans));
+      ex.innerHTML = '<b style="color:'+(right?"var(--accent2)":"var(--danger)")+'">'+(right?"✓":"✗")+'</b> '+(q.reverse ? ('正确：'+q.orig+' · '+(q.tense.indexOf("pret")>=0?"简单过去时":"现在时")+' · '+(q.subj||"yo")) : ('正确答案：'+q.ans));
       op.parentNode.appendChild(ex);
       setTimeout(function(){ vq.qi++; vqDraw(); }, 1000);
     };
