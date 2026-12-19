@@ -173,6 +173,13 @@ input.q:focus{border-color:var(--accent)}
     <div class="card" style="border-color:rgba(16,185,129,.4)">
       <h3>🎯 变位练习</h3>
       <div class="hint" style="margin-bottom:10px">随机 12 题：给出动词与时态人称，四选一正确变位。答完计入历史，错题建议进遗忘曲线复习。</div>
+      <div class="chips" id="vqModes" style="margin-bottom:10px">
+        <span class="chip on" data-m="mixed" id="vqMixed">🔀 混合时态</span>
+        <span class="chip" data-m="pres" id="vqPres">现在时</span>
+        <span class="chip" data-m="pret" id="vqPret">简单过去时</span>
+        <span class="chip" data-m="listen" id="vqListen">👂 听辨选择</span>
+        <span class="chip" data-m="reverse" id="vqReverse">🔁 反向选择</span>
+      </div>
       <button class="btn" data-act="vqStart" style="padding:12px 26px;font-size:14px">🎯 开始变位练习（12 题）</button>
       <span class="hint" id="vqHist" style="margin-left:12px"></span>
       <div id="verbQuizArea" style="margin-top:14px"></div>
@@ -271,18 +278,7 @@ document.addEventListener("click", function(e){
   if(act === "vqStart"){ vqStart(); }
   else if(act === "vqClose"){ var a = document.getElementById("verbQuizArea"); if(a) a.innerHTML = ""; }
   else if(act === "verbMore"){ verbShown += 12; renderVerbs(document.getElementById("verbSearch").value); }
-  else if(act === "vqOpt"){
-    if(vq.done || vq.qi >= vq.bank.length) return;
-    var q = vq.bank[vq.qi];
-    var right = el.dataset.a === q.ans;
-    if(right) vq.ok++;
-    el.classList.add(right ? "right" : "wrong");
-    document.querySelectorAll('#verbQuizArea .opt').forEach(function(x){
-      if(x.dataset.a === q.ans) x.classList.add("right");
-      x.removeAttribute("data-act");
-    });
-    setTimeout(function(){ vq.qi++; vqDraw(); }, 850);
-  }
+
 });
 vqHistText();
 var lang = "zh";
@@ -650,8 +646,28 @@ function vqHistText(){
   if(el) el.textContent = h.length ? "历史 " + h.length + " 轮" : "";
 }
 var vq = { bank: [], qi: 0, ok: 0, done: false };
+var vqMode = "mixed";
+function vqBuildBank(mode){
+  var pres = D.verbQuiz.filter(function(x){ return x.tense !== "preterito"; });
+  var pret = D.verbQuiz.filter(function(x){ return x.tense === "preterito"; });
+  var bank;
+  if(mode === "pres") bank = pres.slice().sort(function(){ return Math.random()-.5; });
+  else if(mode === "pret") bank = pret.slice().sort(function(){ return Math.random()-.5; });
+  else {
+    // 混合时态：交替取 presente / preterito
+    bank = [];
+    var pi = 0, ri = 0;
+    for(var i = 0; i < 12 && (pi < pres.length || ri < pret.length); i++){
+      if(i % 2 === 0 && pi < pres.length){ bank.push(pres[pi++]); }
+      else if(ri < pret.length){ bank.push(pret[ri++]); }
+      else if(pi < pres.length){ bank.push(pres[pi++]); }
+    }
+    bank.sort(function(){ return Math.random()-.5; });
+  }
+  return bank.slice(0, 12);
+}
 function vqStart(){
-  vq.bank = D.verbQuiz.slice().sort(function(){ return Math.random()-.5; }).slice(0, 12);
+  vq.bank = vqBuildBank(vqMode);
   vq.qi = 0; vq.ok = 0; vq.done = false;
   vqDraw();
 }
@@ -716,21 +732,128 @@ function vqDraw(){
     return;
   }
   var q = vq.bank[vq.qi];
+  var isPret = q.tense.indexOf("pret") >= 0;
+  var tenseLabel = isPret ? "pretérito" : "presente";
+  var subjLabel = q.subj || "yo";
+  var verbZh = CONJ[q.v] && CONJ[q.v].t ? CONJ[q.v].t : "";
+  var pct = Math.round(vq.qi / vq.bank.length * 100);
+
+  // 听辨选择：给西语原句，选正确变位
+  if(vqMode === "listen"){
+    var sent = vqListenSentence(q);
+    area.innerHTML = '<div class="card" style="border-color:rgba(16,185,129,.4)">'
+      + '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><span class="hint">第 '+(vq.qi+1)+' / '+vq.bank.length+' 题 · 已对 '+vq.ok+'</span>'
+      + '<div style="flex:1;height:6px;border-radius:3px;background:var(--card2);overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--accent);transition:width .3s"></div></div></div>'
+      + '<div style="font-size:16px;line-height:1.9;margin:10px 0 14px;color:var(--text)">"' + sent + '"</div>'
+      + '<div class="hint" style="margin-bottom:12px">选出正确的变位形式</div>'
+      + vqListenOpts(q).map(function(o){ return '<div class="opt" data-act="vqOpt" data-a="'+o+'">'+o+'</div>'; }).join("")
+      + '</div>';
+    bindVqOpts(area, q);
+    return;
+  }
+
+  // 反向选择：给变位，选原形+人称
+  if(vqMode === "reverse"){
+    var ans = q.ans;
+    var correctStr = q.v + " ﾷ " + (q.tense.indexOf("pret") >= 0 ? "pretérito" : "presente") + " ﾷ " + (q.subj || "yo");
+    var reverseOpts = vqReverseOpts(q);
+    area.innerHTML = '<div class="card" style="border-color:rgba(16,185,129,.4)">'
+      + '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><span class="hint">第 '+(vq.qi+1)+' / '+vq.bank.length+' 题 · 已对 '+vq.ok+'</span>'
+      + '<div style="flex:1;height:6px;border-radius:3px;background:var(--card2);overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--accent);transition:width .3s"></div></div></div>'
+      + '<div style="font-size:17px;font-weight:700;margin:10px 0 2px">🔁 <b style="color:var(--accent2)">'+ans+'</b></div>'
+      + '<div class="hint" style="margin-bottom:12px">这是哪个动词、哪个时态、主语的变位？选出正确组合</div>'
+      + reverseOpts.map(function(o){ return '<div class="opt" data-act="vqOpt" data-a="'+o+'">'+o+'</div>'; }).join("")
+      + '</div>';
+    bindVqOpts(area, { ans: correctStr, reverse: true, orig: q.v, tense: q.tense, subj: q.subj });
+    return;
+  }
+
+  // 标准四选一
   var distr = vqDistract(q);
   var opts = distr.concat([q.ans]).sort(function(){ return Math.random()-.5; });
-  var pct = Math.round(vq.qi / vq.bank.length * 100);
-  var tenseZh = q.tense.indexOf("pret") >= 0 ? "简单过去时" : "现在时";
-  var subjZh = { yo: "我", "tú": "你", "él": "他", ella: "她", usted: "您", nosotros: "我们", nosotras: "我们", vosotros: "你们", vosotras: "你们", ellos: "他们", ellas: "她们", ustedes: "诸位" }[q.subj] || q.subj;
-  var verbZh = CONJ[q.v] && CONJ[q.v].t ? CONJ[q.v].t : "";
   area.innerHTML = '<div class="card" style="border-color:rgba(16,185,129,.4)">'
     + '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><span class="hint">第 '+(vq.qi+1)+' / '+vq.bank.length+' 题 · 已对 '+vq.ok+'</span>'
     + '<div style="flex:1;height:6px;border-radius:3px;background:var(--card2);overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--accent);transition:width .3s"></div></div></div>'
     + '<div style="font-size:17px;font-weight:700;margin:10px 0 2px">🎯 <b style="color:var(--accent2)">'+q.v+'</b><span style="color:var(--accent2)">'+(verbZh ? '（'+verbZh+'）' : '')+'</span></div>'
-    + '<div style="font-size:16px;font-weight:700;margin:2px 0 12px">请写出它的<span style="color:var(--accent2)">'+tenseZh+'</span>变位 · 主语：<span style="color:var(--accent2)">'+subjZh+'</span></div>'
+    + '<div style="font-size:16px;font-weight:700;margin:2px 0 12px">写出它的<span style="color:var(--accent2)">'+tenseLabel+'</span>变位 · 主语：<span style="color:var(--accent2)">'+subjLabel+'</span></div>'
     + opts.map(function(o){ return '<div class="opt" data-act="vqOpt" data-a="'+o+'" style="padding:12px 16px;font-size:14.5px">'+o+'</div>'; }).join("")
     + '</div>';
+  bindVqOpts(area, q);
 }
 
+function vqListenSentence(q){
+  // 给西语原句（含空格），学生选变位
+  var subjMap = { yo: "Yo", "tú": "T￺", "￩l": "Él", "ella": "Ella", "usted": "Usted", nosotros: "Nosotros", nosotras: "Nosotras", vosotros: "Vosotros", vosotras: "Vosotras", ellos: "Ellos", ellas: "Ellas", ustedes: "Ustedes" };
+  var subj = subjMap[q.subj] || "Yo";
+  var tense = q.tense.indexOf("pret") >= 0 ? "preterito" : "presente";
+  var verb = q.v;
+  return subj + " " + verb + " " + tense + " → ???";
+}
+function vqListenOpts(q){
+  var isPret = q.tense.indexOf("pret") >= 0;
+  var inf = CONJ[q.v];
+  var forms = null;
+  if(inf){
+    if(!isPret && inf.pres && inf.pres.length === 6) forms = inf.pres.slice();
+    if(isPret && Array.isArray(inf.pretConj) && inf.pretConj.length === 6) forms = inf.pretConj.slice();
+    if(!forms && inf.type !== "irr") forms = (isPret ? regPret(q.v) : regPres(q.v));
+  } else if(/(ar|er|ir)$/.test(q.v)){
+    forms = (isPret ? regPret(q.v) : regPres(q.v));
+  }
+  var pool = [];
+  var push = function(a){ if(a && a !== q.ans && pool.indexOf(a) < 0 && pool.length < 3) pool.push(a); };
+  (forms || []).forEach(push);
+  if(pool.length < 3) D.verbQuiz.forEach(function(x){ if(x.v === q.v) push(x.ans); });
+  if(pool.length < 3) D.verbQuiz.forEach(function(x){ if(x.v !== q.v && x.v.slice(-2) === q.v.slice(-2)) push(x.ans); });
+  return pool.concat([q.ans]).sort(function(){ return Math.random()-.5; });
+}
+function vqReverseOpts(q){
+  // 给变位，选原形+时态+人称
+  var correct = q.v + " ﾷ " + (q.tense.indexOf("pret") >= 0 ? "pretérito" : "presente") + " ﾷ " + (q.subj || "yo");
+  var distractors = [];
+  D.verbQuiz.forEach(function(x){
+    if(x.v !== q.v && distractors.length < 3){
+      var d = x.v + " · " + (x.tense.indexOf("pret") >= 0 ? "pretérito" : "presente") + " ﾷ " + (x.subj || "yo");
+      if(distractors.indexOf(d) < 0) distractors.push(d);
+    }
+  });
+  return distractors.concat([correct]).sort(function(){ return Math.random()-.5; });
+}
+
+// 统一选项判定（标准/听辨/反向）
+function bindVqOpts(area, q){
+  area.querySelectorAll(".opt").forEach(function(op){
+    op.onclick = function(){
+      var i = +op.dataset.i;
+      var right;
+      if(q.reverse){
+        right = op.dataset.a === q.ans;
+      } else {
+        right = op.dataset.a === q.ans;
+      }
+      if(right) vq.ok++;
+      op.classList.add(right ? "right" : "wrong");
+      area.querySelectorAll(".opt").forEach(function(x){
+        if(q.reverse){ if(x.dataset.a === q.ans) x.classList.add("right"); }
+        else { if(x.dataset.a === q.ans) x.classList.add("right"); }
+      });
+      var ex = document.createElement("div");
+      ex.style.cssText = "margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--card2);border-left:3px solid var(--accent);font-size:12.5px;color:var(--text2);line-height:1.7";
+      ex.innerHTML = '<b style="color:'+(right?"var(--accent2)":"var(--danger)")+'">'+(right?"✓":"✗")+'</b> '+(q.reverse ? ('正确：'+q.orig+' · '+(q.tense.indexOf("pret")>=0?"pretérito":"presente")+' · '+(q.subj||"yo")) : ('正确答案：'+q.ans));
+      op.parentNode.appendChild(ex);
+      setTimeout(function(){ vq.qi++; vqDraw(); }, 1000);
+    };
+  });
+}
+
+// 模式切换
+document.querySelectorAll("#vqModes .chip").forEach(function(c){
+  c.onclick = function(){
+    document.querySelectorAll("#vqModes .chip").forEach(function(x){ x.classList.remove("on"); });
+    c.classList.add("on");
+    vqMode = c.dataset.m;
+  };
+});
 
 /* ===== 每日一句（沿用 sp_daily 连续打卡）===== */
 function norm(t){
