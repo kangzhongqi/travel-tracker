@@ -130,12 +130,11 @@ function buildOption(){
       itemStyle:{areaColor:'#EFE6D4', borderColor:'#FFFFFF', borderWidth:0.5},
       emphasis:{itemStyle:{areaColor:'#D9CDB4'}, label:{show:false}},
       label:{show:false},
-      scaleLimit:{min:0.6, max:40},
-      selectedMode:'single'
+      scaleLimit:{min:0.6, max:40}
     },
     series:[{
       type:'scatter', coordinateSystem:'geo', data:scatter,
-      symbolSize: v=> v.visited?8:4.5,
+      symbolSize: v=> v.visited?11:6.5,
       itemStyle:{color: v=> v.visited?'#1D4E89':'#B9AE99', opacity: v=> v.visited?1:0.75, borderColor:'#fff', borderWidth:0.5},
       emphasis:{scale:1.8, itemStyle:{color:'#3B76B5', borderColor:'#fff', borderWidth:1.5}},
       zlevel:2
