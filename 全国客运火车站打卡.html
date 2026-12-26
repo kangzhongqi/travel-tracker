@@ -142,7 +142,7 @@ function buildOption(){
       },
       {
         type:'scatter', coordinateSystem:'geo', data:scatter,
-      symbolSize: v=> (v.visited?11:6.5)*Math.sqrt(curZoom),
+      symbolSize: v=> v.visited?11:6.5,
       itemStyle:{color: v=> v.visited?'#1D4E89':'#B9AE99', opacity: v=> v.visited?1:0.75, borderColor:'#fff', borderWidth:0.5},
       emphasis:{scale:1.8, itemStyle:{color:'#3B76B5', borderColor:'#fff', borderWidth:1.5}},
       zlevel:2
@@ -222,15 +222,6 @@ function clearData(){
 
 let tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1800)}
 
-let curZoom = 1;
-let roamTimer = null;
-chart.on('geoRoam', function(){
-  clearTimeout(roamTimer);
-  roamTimer = setTimeout(function(){
-    curZoom = chart.getOption().geo[0].zoom || 1;
-    chart.setOption({series:[{symbolSize: v=> (v.visited?11:6.5)*Math.sqrt(curZoom)}]});
-  }, 60);
-});
 document.getElementById('search').addEventListener('input', renderList);
 
 chart.on('click', p=>{
