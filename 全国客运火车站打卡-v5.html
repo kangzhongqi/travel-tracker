@@ -111,11 +111,13 @@ echarts.registerMap('china', PROV_GEOJSON);
 const chart = echarts.init(document.getElementById('chart'));
 
 function buildOption(){
-  const scatter = STATIONS.map(s=>{
+  const all = STATIONS.map(s=>{
     const [name,prov,city,lng,lat,type]=s;
-    const ok=VISITED.has(name);
-    return {name, value:[lng,lat], prov, city, type, visited:ok};
+    return {name, value:[lng,lat], prov, city, type, visited:VISITED.has(name)};
   });
+  const unvisited = all.filter(d=>!d.visited);
+  const visited = all.filter(d=>d.visited);
+  const mk = (data) => ({type:'scatter', coordinateSystem:'geo', progressive:0, progressiveThreshold:Infinity, zlevel:0, data});
   return {
     hoverLayerThreshold: Infinity,
     backgroundColor:'#F5EFE3',
@@ -133,18 +135,29 @@ function buildOption(){
       label:{show:false},
       scaleLimit:{min:0.6, max:40}
     },
-    series:[{
-      type:'scatter', coordinateSystem:'geo', progressive:0, progressiveThreshold:Infinity, zlevel:0, z:5, data:scatter,
-      symbolSize: v=> v.visited?11:6.5,
-      itemStyle:{color: v=> v.visited?'#1D4E89':'#C4BBA6', opacity: v=> v.visited?1:0.5, borderColor:'#fff', borderWidth:0.5},
-      emphasis:{scale:1.8, itemStyle:{color:'#3B76B5', borderColor:'#fff', borderWidth:1.5}},
-      z:5
-    }]
+    series:[
+      Object.assign(mk(unvisited), {
+        symbolSize: 6.5, z:5,
+        itemStyle:{color:'#C4BBA6', opacity:0.55, borderColor:'#fff', borderWidth:0.5},
+        emphasis:{scale:1.8, itemStyle:{color:'#3B76B5', borderColor:'#fff', borderWidth:1.5}}
+      }),
+      Object.assign(mk(visited), {
+        symbolSize: 11, z:6,
+        itemStyle:{color:'#1D4E89', opacity:1, borderColor:'#fff', borderWidth:1.2},
+        emphasis:{scale:1.5, itemStyle:{color:'#3B76B5', borderColor:'#fff', borderWidth:2}}
+      })
+    ]
   };
 }
 
 function refresh(){
-  chart.setOption(buildOption(), {notMerge:true});
+  const cur = chart.getOption() || {};
+  const o = buildOption();
+  const center = cur.geo && cur.geo[0] && cur.geo[0].center;
+  const zoom = cur.geo && cur.geo[0] && cur.geo[0].zoom;
+  if(center) o.geo.center = center;
+  if(zoom) o.geo.zoom = zoom;
+  chart.setOption(o, {notMerge:true});
   renderList();
   updateStats();
 }
