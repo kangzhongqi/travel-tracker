@@ -372,8 +372,17 @@ function toast(m){
   clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('show')},1800);
 }
 
+
+// 云端同步合并后原地刷新（storage 事件由 site-auth.js 在合并写入后派发，不整页 reload）
+window.addEventListener('storage', function (e) {
+  if (e.key === SK) {
+    visitedCounties.clear(); loadV();
+    goLevel(level, currentProvince, currentCity);
+    toast && toast('☁ 已同步云端打卡数据');
+  }
+});
 init();
 </script>
-<script src="site-auth.js?v=5"></script>
+<script src="site-auth.js?v=6"></script>
 </body>
 </html>

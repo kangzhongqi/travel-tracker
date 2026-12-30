@@ -2,7 +2,7 @@
    已登录时：
    · 右上角显示用户名与登出
    · 自动上传：本地打卡/练习数据变化后数秒内推送 GitHub 私有仓库
-   · 自动下载：打开页面时与云端并集合并（数组取并集，跨设备打卡数据不丢失）
+   · 自动下载：打开页面时与云端并集合并（数组取并集），合并结果写入 localStorage 并派发 storage 事件让页面原地刷新（不整页 reload）
    凭证与 Vue 版共享同一 localStorage */
 ;(function () {
   var MISC_PATH = 'data/misc.json'
@@ -50,8 +50,10 @@
   }
 
   function pullMisc() {
-    return fetch(API + '/repos/' + gh.owner + '/' + REPO + '/contents/' + MISC_PATH, { headers: apiHeaders() })
-      .then(function (r) {
+    var ctrl = new AbortController()
+    var t = setTimeout(function () { ctrl.abort() }, 8000)
+    return fetch(API + '/repos/' + gh.owner + '/' + REPO + '/contents/' + MISC_PATH, { headers: apiHeaders(), signal: ctrl.signal })
+      .then(function (r) { clearTimeout(t)
         if (r.status === 404) return null
         if (!r.ok) throw new Error('pull ' + r.status)
         return r.json()
@@ -61,6 +63,7 @@
         try { return { sha: j.sha, data: JSON.parse(decodeURIComponent(escape(atob((j.content || '').replace(/\n/g, ''))))) } }
         catch (e) { return null }
       })
+      .catch(function (e) { clearTimeout(t); throw e })
   }
 
   function pushMisc(mergedData) {
@@ -141,24 +144,30 @@
     if (!gh.token) return
     pullMisc().then(function (remote) {
       if (!remote || !remote.data || !remote.data.data) return
-      var changed = 0
+      var changed = 0, changedKeys = []
       Object.keys(remote.data.data).forEach(function (k) {
         if (KEYS.indexOf(k) < 0) return
         var localVal = localStorage.getItem(k)
         var remoteVal = remote.data.data[k]
         if (localVal == null) {
-          localStorage.setItem(k, remoteVal); changed++
+          localStorage.setItem(k, remoteVal); changed++; changedKeys.push(k)
         } else {
           var merged = mergeValue(localVal, remoteVal)
-          if (merged !== localVal) { localStorage.setItem(k, merged); changed++ }
+          if (merged !== localVal) { localStorage.setItem(k, merged); changed++; changedKeys.push(k) }
         }
       })
       lastSnap = JSON.stringify(collect())
-      if (changed > 0 && !sessionStorage.getItem('ag_misc_reloaded')) {
-        sessionStorage.setItem('ag_misc_reloaded', '1')
-        location.reload()
-      } else if (changed > 0) {
-        uploadNow() // 已 reload 过的会话里静默把合并结果推回云端
+      if (changed > 0) {
+        // 派发 storage 事件：页面监听后原地刷新数据（无需整页 reload）
+        changedKeys.forEach(function (k) {
+          try { window.dispatchEvent(new StorageEvent('storage', { key: k, newValue: localStorage.getItem(k) })) } catch (e) {}
+        })
+        // 合并结果直推云端（以远端为基底覆盖本地最新值），让其他设备下次拉取也能拿到并集
+        var pushData = {}
+        Object.keys(remote.data.data).forEach(function (k) { pushData[k] = remote.data.data[k] })
+        var localAll = collect()
+        Object.keys(localAll).forEach(function (k) { pushData[k] = localAll[k] })
+        pushMisc(pushData).catch(function () {})
       }
     }).catch(function () {})
   }
