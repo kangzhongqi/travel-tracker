@@ -2,7 +2,7 @@
    已登录时：
    · 右上角显示用户名与登出
    · 自动上传：本地打卡/练习数据变化后数秒内推送 GitHub 私有仓库
-   · 自动下载：打开页面时补全本地缺失的数据（新设备一键恢复）
+   · 自动下载：打开页面时与云端并集合并（数组取并集，跨设备打卡数据不丢失）
    凭证与 Vue 版共享同一 localStorage */
 ;(function () {
   var MISC_PATH = 'data/misc.json'
@@ -80,6 +80,30 @@
       .then(function (r) { if (!r.ok) throw new Error('push ' + r.status) })
   }
 
+  // —— 合并策略：数组取并集（跨设备打卡数据不丢失），其他本地优先 ——
+  function mergeValue(localVal, remoteVal) {
+    if (localVal == null) return remoteVal
+    if (remoteVal == null) return localVal
+    try {
+      var la = JSON.parse(localVal), ra = JSON.parse(remoteVal)
+      if (Array.isArray(la) && Array.isArray(ra)) {
+        var seen = {}, out = []
+        la.concat(ra).forEach(function (x) {
+          var key = (typeof x === 'object') ? JSON.stringify(x) : String(x)
+          if (!seen[key]) { seen[key] = 1; out.push(x) }
+        })
+        return JSON.stringify(out)
+      }
+      if (la && ra && typeof la === 'object' && typeof ra === 'object' && !Array.isArray(la) && !Array.isArray(ra)) {
+        var mo = {}
+        Object.keys(ra).forEach(function (k) { mo[k] = ra[k] })
+        Object.keys(la).forEach(function (k) { mo[k] = la[k] }) // 对象浅合并，本地键优先
+        return JSON.stringify(mo)
+      }
+    } catch (e) { /* 非 JSON 值走本地优先 */ }
+    return localVal // 标量/解析失败：本地优先
+  }
+
   // —— 自动同步核心 ——
   var lastSnap = null
   var snapTimer = null
@@ -98,30 +122,43 @@
     var local = collect()
     return pullMisc()
       .then(function (remote) {
-        var merged = (remote && remote.data && remote.data.data) ? JSON.parse(JSON.stringify(remote.data.data)) : {}
-        Object.keys(local).forEach(function (k) { merged[k] = local[k] }) // 本地值优先
-        if (remote && JSON.stringify(merged) === JSON.stringify(remote.data.data)) return false
+        var remoteData = (remote && remote.data && remote.data.data) ? remote.data.data : {}
+        var merged = {}
+        var allKeys = {}
+        Object.keys(remoteData).forEach(function (k) { allKeys[k] = 1 })
+        Object.keys(local).forEach(function (k) { allKeys[k] = 1 })
+        Object.keys(allKeys).forEach(function (k) {
+          merged[k] = mergeValue(local[k], remoteData[k])
+        })
+        if (remote && JSON.stringify(merged) === JSON.stringify(remoteData)) return false
         return pushMisc(merged).then(function () { return true })
       })
       .catch(function () { return false })
       .then(function (ok) { syncBusy = false; flashBadge(ok); return ok })
   }
 
-  function downloadIfMissing() {
+  function downloadAndMerge() {
     if (!gh.token) return
     pullMisc().then(function (remote) {
       if (!remote || !remote.data || !remote.data.data) return
-      var wrote = 0
+      var changed = 0
       Object.keys(remote.data.data).forEach(function (k) {
-        if (KEYS.indexOf(k) >= 0 && localStorage.getItem(k) == null) {
-          localStorage.setItem(k, remote.data.data[k])
-          wrote++
+        if (KEYS.indexOf(k) < 0) return
+        var localVal = localStorage.getItem(k)
+        var remoteVal = remote.data.data[k]
+        if (localVal == null) {
+          localStorage.setItem(k, remoteVal); changed++
+        } else {
+          var merged = mergeValue(localVal, remoteVal)
+          if (merged !== localVal) { localStorage.setItem(k, merged); changed++ }
         }
       })
       lastSnap = JSON.stringify(collect())
-      if (wrote > 0 && !sessionStorage.getItem('ag_misc_reloaded')) {
+      if (changed > 0 && !sessionStorage.getItem('ag_misc_reloaded')) {
         sessionStorage.setItem('ag_misc_reloaded', '1')
         location.reload()
+      } else if (changed > 0) {
+        uploadNow() // 已 reload 过的会话里静默把合并结果推回云端
       }
     }).catch(function () {})
   }
@@ -176,7 +213,7 @@
       wrap.appendChild(out)
       // 登录态：启动自动同步
       lastSnap = JSON.stringify(collect())
-      downloadIfMissing()
+      downloadAndMerge()
       if (!startAutoSync._timer) startAutoSync._timer = setInterval(startAutoSync, 3000)
     } else {
       var login = document.createElement('a')
