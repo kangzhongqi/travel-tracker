@@ -244,13 +244,25 @@ function showCountyMap(adcode, name, g){
   myChart.on('click', function(p){
     if(p.data && p.data.adcode){
       toggleCounty(p.data.adcode, p.name);
-      showCountyMap(adcode, name, g);
+      refreshCountyView();
     }
   });
   $('breadcrumb').innerHTML = '<a onclick="goNational()">🇨🇳 全国</a> <span class="sep">›</span> <span class="current">'+name+'</span>';
   updateCountyList(adcode, name, g);
   document.getElementById('loading').classList.add('hidden');
   toast('点击县区打卡');
+}
+
+// —— 轻量刷新：只局部更新打卡色块与列表，不重注册地图 ——
+function refreshCountyView(){
+  if(!currentProvince) return;
+  var g = countyCache[currentProvince.adcode];
+  if(!g) return;
+  myChart.setOption({series:[{data:g.features.map(function(f){
+    var a = f.properties.adcode+'';
+    return {name:f.properties.name, adcode:a, itemStyle:visitedCounties.has(a)?{areaColor:'#4ea397',borderColor:'#2f8a7e'}:null};
+  })}]});
+  updateCountyList(currentProvince.adcode, currentProvince.name, g);
 }
 
 function toggleCounty(adcode, name){
@@ -376,13 +388,13 @@ function toast(m){
 // 云端同步合并后原地刷新（storage 事件由 site-auth.js 在合并写入后派发，不整页 reload）
 window.addEventListener('storage', function (e) {
   if (e.key === SK) {
-    visitedCounties.clear(); loadV();
-    goLevel(level, currentProvince, currentCity);
+    visitedCounties.clear(); loadVisited();
+    try { if (currentProvince) { refreshCountyView(); } else { renderProvList(); } } catch (err) {}
     toast && toast('☁ 已同步云端打卡数据');
   }
 });
 init();
 </script>
-<script src="site-auth.js?v=6"></script>
+<script src="site-auth.js?v=7"></script>
 </body>
 </html>

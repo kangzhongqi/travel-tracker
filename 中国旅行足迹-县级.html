@@ -221,7 +221,7 @@ function renderProvinceMap(provName){
     }]
   },{notMerge:true});
   myChart.off('click');
-  myChart.on('click',function(p){if(p.data&&p.data.adcode){toggleCounty(p.data.adcode,p.name);renderProvinceMap(provName);updateProvStats(provName);renderCityList(provName)}});
+  myChart.on('click',function(p){if(p.data&&p.data.adcode){toggleCounty(p.data.adcode,p.name);refreshProvData(provName);updateProvStats(provName);renderCityList(provName)}});
 }
 
 function renderCityMap(provName, cityName){
@@ -239,10 +239,24 @@ function renderCityMap(provName, cityName){
     }]
   },{notMerge:true});
   myChart.off('click');
-  myChart.on('click',function(p){if(p.data&&p.data.adcode){toggleCounty(p.data.adcode,p.name);renderCityMap(provName,cityName);updateCityStats(provName,cityName);renderCountyList(provName,cityName)}});
+  myChart.on('click',function(p){if(p.data&&p.data.adcode){toggleCounty(p.data.adcode,p.name);refreshCityData(provName,cityName);updateCityStats(provName,cityName);renderCountyList(provName,cityName)}});
 }
 
 // === Toggle ===
+// —— 轻量刷新：只局部更新打卡色块与列表，不重注册地图（避免全量重渲染卡顿）——
+function buildMapData(features){return features.map(function(f){var a=f.properties.a;return{name:f.properties.n,adcode:a,itemStyle:visitedCounties.has(a)?{areaColor:'#4ea397',borderColor:'#2f8a7e'}:null}})}
+function refreshProvData(provName){
+  var mapData=provCityMap[provName]; if(!mapData) return;
+  var features=[]; for(var city in mapData){mapData[city].forEach(function(f){features.push(f)})}
+  currentGeoFeatures=features;
+  myChart.setOption({series:[{data:buildMapData(features)}]});
+}
+function refreshCityData(provName, cityName){
+  var features=provCityMap[provName][cityName]||[];
+  currentGeoFeatures=features;
+  myChart.setOption({series:[{data:buildMapData(features)}]});
+}
+
 function toggleCounty(adcode,name){
   if(visitedCounties.has(adcode)){visitedCounties.delete(adcode);toast('取消: '+name)}
   else{visitedCounties.add(adcode);toast('✅ '+name)}
@@ -361,12 +375,16 @@ let tt;function toast(m){var e=document.getElementById('toast');e.textContent=m;
 window.addEventListener('storage', function (e) {
   if (e.key === SK) {
     visitedCounties.clear(); loadV();
-    goLevel(level, currentProvince, currentCity);
+    try {
+      if (level === 'nation') { updateNationStats(); renderNationList(); }
+      else if (level === 'province') { refreshProvData(currentProvince); updateProvStats(currentProvince); renderCityList(currentProvince); }
+      else if (level === 'city') { refreshCityData(currentProvince, currentCity); updateCityStats(currentProvince, currentCity); renderCountyList(currentProvince, currentCity); }
+    } catch (err) {}
     toast && toast('☁ 已同步云端打卡数据');
   }
 });
 init();
 </script>
-<script src="site-auth.js?v=6"></script>
+<script src="site-auth.js?v=7"></script>
 </body>
 </html>

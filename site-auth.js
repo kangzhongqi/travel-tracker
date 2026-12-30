@@ -68,18 +68,22 @@
 
   function pushMisc(mergedData) {
     var url = API + '/repos/' + gh.owner + '/' + REPO + '/contents/' + MISC_PATH
-    return fetch(url, { headers: apiHeaders() })
+    var ctrl = new AbortController()
+    var t = setTimeout(function () { ctrl.abort() }, 8000)
+    return fetch(url, { headers: apiHeaders(), signal: ctrl.signal })
       .then(function (h) {
+        clearTimeout(t)
+        var ctrl2 = new AbortController()
+        var t2 = setTimeout(function () { ctrl2.abort() }, 8000)
         var payload = {
           message: 'sync-misc: ' + new Date().toISOString().slice(0, 19).replace('T', ' '),
           content: b64e(JSON.stringify({ data: mergedData, updatedAt: new Date().toISOString() }, null, 2))
         }
-        if (h.status === 200) return h.json().then(function (j) {
-          payload.sha = j.sha
-          return fetch(url, { method: 'PUT', headers: apiHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(payload) })
-        })
-        return fetch(url, { method: 'PUT', headers: apiHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(payload) })
-      })
+        var put = fetch(url, { method: 'PUT', headers: apiHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(payload), signal: ctrl2.signal })
+          .then(function (r) { clearTimeout(t2); return r }, function (e) { clearTimeout(t2); throw e })
+        if (h.status === 200) return h.json().then(function (j) { payload.sha = j.sha; return put })
+        return put
+      }, function (e) { clearTimeout(t); throw e })
       .then(function (r) { if (!r.ok) throw new Error('push ' + r.status) })
   }
 
